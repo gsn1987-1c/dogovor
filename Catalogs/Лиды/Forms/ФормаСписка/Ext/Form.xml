@@ -1,0 +1,844 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Согласование договоров</v8:content>
+		</v8:item>
+	</Title>
+	<AutoTitle>false</AutoTitle>
+	<CommandBarLocation>None</CommandBarLocation>
+	<MobileDeviceCommandBarContent>
+		<xr:Item>
+			<xr:Presentation/>
+			<xr:CheckState>0</xr:CheckState>
+			<xr:Value xsi:type="xs:string">472:02023637-7868-4a5f-8576-835a76e0c9ba</xr:Value>
+		</xr:Item>
+	</MobileDeviceCommandBarContent>
+	<CommandSet>
+		<ExcludedCommand>HierarchicalList</ExcludedCommand>
+		<ExcludedCommand>LevelDown</ExcludedCommand>
+		<ExcludedCommand>LevelUp</ExcludedCommand>
+		<ExcludedCommand>List</ExcludedCommand>
+		<ExcludedCommand>Tree</ExcludedCommand>
+	</CommandSet>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="NotificationProcessing">ОбработкаОповещения</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Колонки" id="32">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Колонки</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Horizontal</Group>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="КолонкиРасширеннаяПодсказка" id="33"/>
+			<ChildItems>
+				<UsualGroup name="ЛеваяКолонка" id="25">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Левая колонка</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ЛеваяКолонкаРасширеннаяПодсказка" id="26"/>
+					<ChildItems>
+						<Table name="Список" id="3">
+							<Representation>List</Representation>
+							<CommandBarLocation>Top</CommandBarLocation>
+							<UseAlternationRowColor>true</UseAlternationRowColor>
+							<InitialTreeView>ExpandTopLevel</InitialTreeView>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<FileDragMode>AsFile</FileDragMode>
+							<DataPath>Список</DataPath>
+							<RowPictureDataPath>Список.DefaultPicture</RowPictureDataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Список</v8:content>
+								</v8:item>
+							</Title>
+							<CommandSet>
+								<ExcludedCommand>CancelSearch</ExcludedCommand>
+								<ExcludedCommand>ChangeHistory</ExcludedCommand>
+								<ExcludedCommand>Copy</ExcludedCommand>
+								<ExcludedCommand>CopyToClipboard</ExcludedCommand>
+								<ExcludedCommand>Create</ExcludedCommand>
+								<ExcludedCommand>CreateFolder</ExcludedCommand>
+								<ExcludedCommand>Delete</ExcludedCommand>
+								<ExcludedCommand>DynamicListStandardSettings</ExcludedCommand>
+								<ExcludedCommand>Find</ExcludedCommand>
+								<ExcludedCommand>FindByCurrentValue</ExcludedCommand>
+								<ExcludedCommand>HierarchicalList</ExcludedCommand>
+								<ExcludedCommand>LevelDown</ExcludedCommand>
+								<ExcludedCommand>LevelUp</ExcludedCommand>
+								<ExcludedCommand>List</ExcludedCommand>
+								<ExcludedCommand>LoadDynamicListSettings</ExcludedCommand>
+								<ExcludedCommand>MoveItem</ExcludedCommand>
+								<ExcludedCommand>Refresh</ExcludedCommand>
+								<ExcludedCommand>SaveDynamicListSettings</ExcludedCommand>
+								<ExcludedCommand>SearchEverywhere</ExcludedCommand>
+								<ExcludedCommand>SearchHistory</ExcludedCommand>
+								<ExcludedCommand>SetDeletionMark</ExcludedCommand>
+								<ExcludedCommand>ShowMultipleSelection</ExcludedCommand>
+								<ExcludedCommand>Tree</ExcludedCommand>
+							</CommandSet>
+							<SearchStringLocation>None</SearchStringLocation>
+							<ViewStatusLocation>None</ViewStatusLocation>
+							<SearchControlLocation>None</SearchControlLocation>
+							<AutoRefresh>false</AutoRefresh>
+							<AutoRefreshPeriod>60</AutoRefreshPeriod>
+							<Period>
+								<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+								<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+								<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+							</Period>
+							<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+							<RestoreCurrentRow>false</RestoreCurrentRow>
+							<TopLevelParent xsi:nil="true"/>
+							<ShowRoot>true</ShowRoot>
+							<AllowRootChoice>false</AllowRootChoice>
+							<UpdateOnDataChange>Auto</UpdateOnDataChange>
+							<UserSettingsGroup>1:02023637-7868-4a5f-8576-835a76e0c9ba</UserSettingsGroup>
+							<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+							<ContextMenu name="СписокКонтекстноеМеню" id="4"/>
+							<AutoCommandBar name="СписокКоманднаяПанель" id="5"/>
+							<ExtendedTooltip name="СписокРасширеннаяПодсказка" id="6"/>
+							<SearchStringAddition name="СписокСтрокаПоиска" id="7">
+								<AdditionSource>
+									<Item>Список</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="8"/>
+								<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="9"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="СписокСостояниеПросмотра" id="10">
+								<ToolTipRepresentation>None</ToolTipRepresentation>
+								<AdditionSource>
+									<Item>Список</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<AutoMaxWidth>false</AutoMaxWidth>
+								<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="11"/>
+								<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="12"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="СписокУправлениеПоиском" id="13">
+								<AdditionSource>
+									<Item>Список</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="14"/>
+								<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="15"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="Selection">СписокВыбор</Event>
+								<Event name="OnChange">СписокПриИзменении</Event>
+							</Events>
+							<ChildItems>
+								<CheckBoxField name="СсылкаПротоколРазногласий" id="805">
+									<DataPath>Список.Ссылка.ПротоколРазногласий</DataPath>
+									<UserVisible>
+										<xr:Common>false</xr:Common>
+									</UserVisible>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>П.Р.</v8:content>
+										</v8:item>
+									</Title>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="СсылкаПротоколРазногласийКонтекстноеМеню" id="806"/>
+									<ExtendedTooltip name="СсылкаПротоколРазногласийРасширеннаяПодсказка" id="807"/>
+								</CheckBoxField>
+								<CheckBoxField name="Оригинал" id="802">
+									<DataPath>Список.Оригинал</DataPath>
+									<UserVisible>
+										<xr:Common>false</xr:Common>
+									</UserVisible>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>О</v8:content>
+										</v8:item>
+									</Title>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ОригиналКонтекстноеМеню" id="803"/>
+									<ExtendedTooltip name="ОригиналРасширеннаяПодсказка" id="804"/>
+								</CheckBoxField>
+								<CheckBoxField name="ЭДО" id="835">
+									<DataPath>Список.ЭДО</DataPath>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ЭДОКонтекстноеМеню" id="836"/>
+									<ExtendedTooltip name="ЭДОРасширеннаяПодсказка" id="837"/>
+								</CheckBoxField>
+								<LabelField name="Код" id="778">
+									<DataPath>Список.Код</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>ID</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="КодКонтекстноеМеню" id="779"/>
+									<ExtendedTooltip name="КодРасширеннаяПодсказка" id="780"/>
+								</LabelField>
+								<LabelField name="Комментарий" id="817">
+									<DataPath>Список.Комментарий</DataPath>
+									<Visible>false</Visible>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Комментарий</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="КомментарийКонтекстноеМеню" id="818"/>
+									<ExtendedTooltip name="КомментарийРасширеннаяПодсказка" id="819"/>
+								</LabelField>
+								<LabelField name="СсылкаКонтрагент" id="770">
+									<DataPath>Список.Ссылка.Контрагент</DataPath>
+									<ContextMenu name="СсылкаКонтрагентКонтекстноеМеню" id="771"/>
+									<ExtendedTooltip name="СсылкаКонтрагентРасширеннаяПодсказка" id="772"/>
+								</LabelField>
+								<LabelField name="КонтрагентИНН" id="781">
+									<DataPath>Список.Ссылка.Контрагент.ИНН</DataPath>
+									<ContextMenu name="КонтрагентИННКонтекстноеМеню" id="782"/>
+									<ExtendedTooltip name="КонтрагентИННРасширеннаяПодсказка" id="783"/>
+								</LabelField>
+								<InputField name="ОрганизацияИД" id="808">
+									<DataPath>Список.Организация.ID</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Организация</v8:content>
+										</v8:item>
+									</Title>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>5</MaxWidth>
+									<ContextMenu name="ОрганизацияИДКонтекстноеМеню" id="809"/>
+									<ExtendedTooltip name="ОрганизацияИДРасширеннаяПодсказка" id="810"/>
+								</InputField>
+								<LabelField name="Родитель" id="787">
+									<DataPath>Список.Родитель</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Предмет</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="РодительКонтекстноеМеню" id="788"/>
+									<ExtendedTooltip name="РодительРасширеннаяПодсказка" id="789"/>
+								</LabelField>
+								<LabelField name="Материал" id="841">
+									<DataPath>Список.Материал</DataPath>
+									<Visible>false</Visible>
+									<ContextMenu name="МатериалКонтекстноеМеню" id="842"/>
+									<ExtendedTooltip name="МатериалРасширеннаяПодсказка" id="843"/>
+								</LabelField>
+								<LabelField name="ДоговорУсловие" id="790">
+									<DataPath>Список.ДоговорУсловие</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Условие оплаты</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ДоговорУсловиеКонтекстноеМеню" id="791"/>
+									<ExtendedTooltip name="ДоговорУсловиеРасширеннаяПодсказка" id="792"/>
+								</LabelField>
+								<LabelField name="ДоговорНомер" id="799">
+									<DataPath>Список.ДоговорНомер</DataPath>
+									<Width>15</Width>
+									<ContextMenu name="ДоговорНомерКонтекстноеМеню" id="800"/>
+									<ExtendedTooltip name="ДоговорНомерРасширеннаяПодсказка" id="801"/>
+								</LabelField>
+								<LabelField name="ДоговорДата" id="793">
+									<DataPath>Список.ДоговорДата</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Дата договора</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ДоговорДатаКонтекстноеМеню" id="794"/>
+									<ExtendedTooltip name="ДоговорДатаРасширеннаяПодсказка" id="795"/>
+								</LabelField>
+								<LabelField name="Ответственный1" id="814">
+									<DataPath>Список.Ответственный</DataPath>
+									<ContextMenu name="Ответственный1КонтекстноеМеню" id="815"/>
+									<ExtendedTooltip name="Ответственный1РасширеннаяПодсказка" id="816"/>
+								</LabelField>
+								<LabelField name="СостояниеЛида" id="40">
+									<DataPath>Список.СостояниеЛида</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Состояние</v8:content>
+										</v8:item>
+									</Title>
+									<Width>14</Width>
+									<MaxWidth>20</MaxWidth>
+									<ContextMenu name="СостояниеЛидаКонтекстноеМеню" id="41"/>
+									<ExtendedTooltip name="СостояниеЛидаРасширеннаяПодсказка" id="42"/>
+								</LabelField>
+								<LabelField name="ДатаПереходаНаСостояние" id="811">
+									<DataPath>Список.ДатаПереходаНаСостояние</DataPath>
+									<ContextMenu name="ДатаПереходаНаСостояниеКонтекстноеМеню" id="812"/>
+									<ExtendedTooltip name="ДатаПереходаНаСостояниеРасширеннаяПодсказка" id="813"/>
+								</LabelField>
+								<LabelField name="ПредметДоговора" id="838">
+									<DataPath>Список.ПредметДоговора</DataPath>
+									<ContextMenu name="ПредметДоговораКонтекстноеМеню" id="839"/>
+									<ExtendedTooltip name="ПредметДоговораРасширеннаяПодсказка" id="840"/>
+								</LabelField>
+								<CheckBoxField name="НаличиеСканаДоговора" id="820">
+									<DataPath>Список.НаличиеСканаДоговора</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Скан договора</v8:content>
+										</v8:item>
+									</Title>
+									<AutoCellHeight>true</AutoCellHeight>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="НаличиеСканаДоговораКонтекстноеМеню" id="821"/>
+									<ExtendedTooltip name="НаличиеСканаДоговораРасширеннаяПодсказка" id="822"/>
+								</CheckBoxField>
+								<CheckBoxField name="НаличиеСканаПротоколаЦен" id="823">
+									<DataPath>Список.НаличиеСканаПротоколаЦен</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Скан протокола цен</v8:content>
+										</v8:item>
+									</Title>
+									<AutoCellHeight>true</AutoCellHeight>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="НаличиеСканаПротоколаЦенКонтекстноеМеню" id="824"/>
+									<ExtendedTooltip name="НаличиеСканаПротоколаЦенРасширеннаяПодсказка" id="825"/>
+								</CheckBoxField>
+								<CheckBoxField name="НаличиеСкановДопСоглашений" id="826">
+									<DataPath>Список.НаличиеСкановДопСоглашений</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Скан доп. соглашения</v8:content>
+										</v8:item>
+									</Title>
+									<AutoCellHeight>true</AutoCellHeight>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="НаличиеСкановДопСоглашенийКонтекстноеМеню" id="827"/>
+									<ExtendedTooltip name="НаличиеСкановДопСоглашенийРасширеннаяПодсказка" id="828"/>
+								</CheckBoxField>
+								<CheckBoxField name="НаличиеСканаОсобыеУсловия" id="844">
+									<DataPath>Список.НаличиеСканаОсобыеУсловия</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Скан особые условия</v8:content>
+										</v8:item>
+									</Title>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="НаличиеСканаОсобыеУсловияКонтекстноеМеню" id="845"/>
+									<ExtendedTooltip name="НаличиеСканаОсобыеУсловияРасширеннаяПодсказка" id="846"/>
+								</CheckBoxField>
+								<CheckBoxField name="НаличиеПерсональныхДанных" id="847">
+									<DataPath>Список.НаличиеПерсональныхДанных</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Скан персональных данных</v8:content>
+										</v8:item>
+									</Title>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="НаличиеПерсональныхДанныхКонтекстноеМеню" id="848"/>
+									<ExtendedTooltip name="НаличиеПерсональныхДанныхРасширеннаяПодсказка" id="849"/>
+								</CheckBoxField>
+								<LabelField name="ДнейПросрочки" id="829">
+									<DataPath>Список.ДнейПросрочки</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Дней без скана договора</v8:content>
+										</v8:item>
+									</Title>
+									<HorizontalAlign>Left</HorizontalAlign>
+									<AutoCellHeight>true</AutoCellHeight>
+									<ContextMenu name="ДнейПросрочкиКонтекстноеМеню" id="830"/>
+									<ExtendedTooltip name="ДнейПросрочкиРасширеннаяПодсказка" id="831"/>
+								</LabelField>
+								<CheckBoxField name="НетДействийВТечениеДня" id="832">
+									<DataPath>Список.НетДействийВТечениеДня</DataPath>
+									<Visible>false</Visible>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="НетДействийВТечениеДняКонтекстноеМеню" id="833"/>
+									<ExtendedTooltip name="НетДействийВТечениеДняРасширеннаяПодсказка" id="834"/>
+								</CheckBoxField>
+								<LabelField name="ОтветственныйЮрист" id="796">
+									<DataPath>Список.ОтветственныйЮрист</DataPath>
+									<UserVisible>
+										<xr:Common>false</xr:Common>
+									</UserVisible>
+									<ContextMenu name="ОтветственныйЮристКонтекстноеМеню" id="797"/>
+									<ExtendedTooltip name="ОтветственныйЮристРасширеннаяПодсказка" id="798"/>
+								</LabelField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Список" id="1">
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<UseAlways>
+				<Field>~Список.Ref</Field>
+				<Field>~Список.ПеревозкаМатериалов</Field>
+				<Field>Список.DefaultPicture</Field>
+				<Field>Список.ВариантЗавершения</Field>
+				<Field>Список.ДатаПереходаНаСостояние</Field>
+				<Field>Список.ДатаСоздания</Field>
+				<Field>Список.ДоговорДата</Field>
+				<Field>Список.ДоговорДатаОкончания</Field>
+				<Field>Список.ДоговорНомер</Field>
+				<Field>Список.ДоговорУсловие</Field>
+				<Field>Список.ЕстьФайлы</Field>
+				<Field>Список.ЗаметкиЗавершенияРаботы</Field>
+				<Field>Список.ИмяПредопределенныхДанных</Field>
+				<Field>Список.ИсточникПривлечения</Field>
+				<Field>Список.КакСчет</Field>
+				<Field>Список.Код</Field>
+				<Field>Список.Комментарий</Field>
+				<Field>Список.Контрагент</Field>
+				<Field>Список.КонтрагентИНН</Field>
+				<Field>Список.КонтрагентОтбор</Field>
+				<Field>Список.Материал</Field>
+				<Field>Список.Наименование</Field>
+				<Field>Список.Организация</Field>
+				<Field>Список.ОрганизацияИНН</Field>
+				<Field>Список.Оригинал</Field>
+				<Field>Список.ОсновныеСведения</Field>
+				<Field>Список.Ответственный</Field>
+				<Field>Список.ОтветственныйЮрист</Field>
+				<Field>Список.ОтсрочкаДней</Field>
+				<Field>Список.ОтсрочкаСумма</Field>
+				<Field>Список.ПометкаУдаления</Field>
+				<Field>Список.ПредметДоговора</Field>
+				<Field>Список.Предопределенный</Field>
+				<Field>Список.ПричинаНеуспешногоЗавершенияРаботы</Field>
+				<Field>Список.ПротоколРазногласий</Field>
+				<Field>Список.Результат</Field>
+				<Field>Список.Родитель</Field>
+				<Field>Список.Родитель1</Field>
+				<Field>Список.СостояниеЛида</Field>
+				<Field>Список.СостояниеЛидаОтборАрхив</Field>
+				<Field>Список.Ссылка</Field>
+				<Field>Список.Теги</Field>
+				<Field>Список.ЭтоГруппа</Field>
+			</UseAlways>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>false</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ЛидыПрисоединенныеФайлы.ВладелецФайла КАК ВладелецФайла,
+	СУММА(1) КАК Поле1
+ПОМЕСТИТЬ НаличиеПрисоединенныхФайлов
+ИЗ
+	Справочник.ЛидыПрисоединенныеФайлы КАК ЛидыПрисоединенныеФайлы
+ГДЕ
+	ЛидыПрисоединенныеФайлы.ТипФайлаЛида = ЗНАЧЕНИЕ(Перечисление.ТипыФайловЛидов.ПодписанныйДоговор)
+	И НЕ ЛидыПрисоединенныеФайлы.ПометкаУдаления
+
+СГРУППИРОВАТЬ ПО
+	ЛидыПрисоединенныеФайлы.ВладелецФайла
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ЛидыИсторияСтатусов.Дата КАК Дата,
+	ЛидыИсторияСтатусов.Ссылка КАК Ссылка
+ПОМЕСТИТЬ ТекущийСтатус
+ИЗ
+	Справочник.Лиды.ИсторияСтатусов КАК ЛидыИсторияСтатусов
+ГДЕ
+	ЛидыИсторияСтатусов.НомерСтроки = 1
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ РАЗЛИЧНЫЕ
+	ЛидыПрисоединенныеФайлы.ВладелецФайла КАК ВладелецФайла
+ПОМЕСТИТЬ СканыДоговоров
+ИЗ
+	Справочник.ЛидыПрисоединенныеФайлы КАК ЛидыПрисоединенныеФайлы
+ГДЕ
+	ЛидыПрисоединенныеФайлы.ТипФайлаЛида = ЗНАЧЕНИЕ(Перечисление.ТипыФайловЛидов.ПодписанныйДоговор)
+	И (ЛидыПрисоединенныеФайлы.Расширение = "pdf"
+			ИЛИ ЛидыПрисоединенныеФайлы.Расширение = "jpg"
+			ИЛИ ЛидыПрисоединенныеФайлы.Расширение = "bmp")
+	И НЕ ЛидыПрисоединенныеФайлы.ПометкаУдаления
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ РАЗЛИЧНЫЕ
+	ЛидыПрисоединенныеФайлы.ВладелецФайла КАК ВладелецФайла
+ПОМЕСТИТЬ НаличиеСканаПротокола
+ИЗ
+	Справочник.ЛидыПрисоединенныеФайлы КАК ЛидыПрисоединенныеФайлы
+ГДЕ
+	ЛидыПрисоединенныеФайлы.ТипФайлаЛида = ЗНАЧЕНИЕ(Перечисление.ТипыФайловЛидов.Протоколы)
+	И (ЛидыПрисоединенныеФайлы.Расширение = "pdf"
+			ИЛИ ЛидыПрисоединенныеФайлы.Расширение = "jpg"
+			ИЛИ ЛидыПрисоединенныеФайлы.Расширение = "bmp")
+	И НЕ ЛидыПрисоединенныеФайлы.ПометкаУдаления
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ РАЗЛИЧНЫЕ
+	ЛидыПрисоединенныеФайлы.ВладелецФайла КАК ВладелецФайла
+ПОМЕСТИТЬ НаличиеПерсональныхДанных
+ИЗ
+	Справочник.ЛидыПрисоединенныеФайлы КАК ЛидыПрисоединенныеФайлы
+ГДЕ
+	ЛидыПрисоединенныеФайлы.ТипФайлаЛида = ЗНАЧЕНИЕ(Перечисление.ТипыФайловЛидов.ПерсональныеДанные)
+	И (ЛидыПрисоединенныеФайлы.Расширение = "pdf"
+			ИЛИ ЛидыПрисоединенныеФайлы.Расширение = "jpg"
+			ИЛИ ЛидыПрисоединенныеФайлы.Расширение = "bmp")
+	И НЕ ЛидыПрисоединенныеФайлы.ПометкаУдаления
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ РАЗЛИЧНЫЕ
+	ЛидыПрисоединенныеФайлы.ВладелецФайла КАК ВладелецФайла
+ПОМЕСТИТЬ СканОсобыеУсловия
+ИЗ
+	Справочник.ЛидыПрисоединенныеФайлы КАК ЛидыПрисоединенныеФайлы
+ГДЕ
+	ЛидыПрисоединенныеФайлы.ТипФайлаЛида = ЗНАЧЕНИЕ(Перечисление.ТипыФайловЛидов.ОсобыеУсловия)
+	И (ЛидыПрисоединенныеФайлы.Расширение = "pdf"
+			ИЛИ ЛидыПрисоединенныеФайлы.Расширение = "jpg"
+			ИЛИ ЛидыПрисоединенныеФайлы.Расширение = "bmp")
+	И НЕ ЛидыПрисоединенныеФайлы.ПометкаУдаления
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	Лиды.Основание КАК Основание,
+	МИНИМУМ(ВЫБОР
+			КОГДА НаличиеСканаПротокола.ВладелецФайла ЕСТЬ NULL
+				ТОГДА ЛОЖЬ
+			ИНАЧЕ ИСТИНА
+		КОНЕЦ) КАК ЕстьСканДопСоглашения
+ПОМЕСТИТЬ НаличиеСкановДопСоглашений
+ИЗ
+	Справочник.Лиды КАК Лиды
+		ЛЕВОЕ СОЕДИНЕНИЕ НаличиеСканаПротокола КАК НаличиеСканаПротокола
+		ПО (НаличиеСканаПротокола.ВладелецФайла = Лиды.Ссылка)
+ГДЕ
+	Лиды.Основание &lt;&gt; ЗНАЧЕНИЕ(Справочник.Лиды.ПустаяСсылка)
+	И НЕ Лиды.ВнутреннийДоп
+
+СГРУППИРОВАТЬ ПО
+	Лиды.Основание
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ВерсииОбъектов.Объект КАК Объект,
+	МАКСИМУМ(ВерсииОбъектов.ДатаВерсии) КАК ДатаВерсии
+ПОМЕСТИТЬ ДатыПоследнихВерсийЛидов
+ИЗ
+	РегистрСведений.ВерсииОбъектов КАК ВерсииОбъектов
+ГДЕ
+	ВерсииОбъектов.Объект ССЫЛКА Справочник.Лиды
+
+СГРУППИРОВАТЬ ПО
+	ВерсииОбъектов.Объект
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ЛидыСтавкиАвто.Ссылка КАК Ссылка,
+	КОЛИЧЕСТВО(ЛидыСтавкиАвто.НомерСтроки) КАК Инертные,
+	"Инертные/" КАК Текст
+ПОМЕСТИТЬ ПеревозкаМатериаловИнертные
+ИЗ
+	Справочник.Лиды.СтавкиАвто КАК ЛидыСтавкиАвто
+ГДЕ
+	ЛидыСтавкиАвто.Ссылка.Родитель.Наименование = "Автопредприятия: инертные"
+
+СГРУППИРОВАТЬ ПО
+	ЛидыСтавкиАвто.Ссылка
+
+ИМЕЮЩИЕ
+	КОЛИЧЕСТВО(ЛидыСтавкиАвто.НомерСтроки) &gt; 0
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ЛидыСтавкиАвтоАсфальт.Ссылка КАК Ссылка,
+	КОЛИЧЕСТВО(ЛидыСтавкиАвтоАсфальт.НомерСтроки) КАК Асфальт,
+	"Асфальт/" КАК Текст
+ПОМЕСТИТЬ ПеревозкаМатериаловАсфальт
+ИЗ
+	Справочник.Лиды.СтавкиАвтоАсфальт КАК ЛидыСтавкиАвтоАсфальт
+
+СГРУППИРОВАТЬ ПО
+	ЛидыСтавкиАвтоАсфальт.Ссылка
+
+ИМЕЮЩИЕ
+	КОЛИЧЕСТВО(ЛидыСтавкиАвтоАсфальт.НомерСтроки) &gt; 0
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ЛидыСтавкиАвтоТощийБетон.Ссылка КАК Ссылка,
+	КОЛИЧЕСТВО(ЛидыСтавкиАвтоТощийБетон.НомерСтроки) КАК ТощийБетон,
+	"Тощий бетон" КАК Текст
+ПОМЕСТИТЬ ПеревозкаМатериаловТощийБетон
+ИЗ
+	Справочник.Лиды.СтавкиАвтоТощийБетон КАК ЛидыСтавкиАвтоТощийБетон
+
+СГРУППИРОВАТЬ ПО
+	ЛидыСтавкиАвтоТощийБетон.Ссылка
+
+ИМЕЮЩИЕ
+	КОЛИЧЕСТВО(ЛидыСтавкиАвтоТощийБетон.НомерСтроки) &gt; 0
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	ЛидыСтавкиАвто.Ссылка КАК Ссылка,
+	КОЛИЧЕСТВО(ЛидыСтавкиАвто.НомерСтроки) КАК Цемент,
+	"Цемент/" КАК Текст
+ПОМЕСТИТЬ ПеревозкаМатериаловЦемент
+ИЗ
+	Справочник.Лиды.СтавкиАвто КАК ЛидыСтавкиАвто
+ГДЕ
+	ЛидыСтавкиАвто.Ссылка.Родитель.Наименование = "Автопредприятие цемент"
+
+СГРУППИРОВАТЬ ПО
+	ЛидыСтавкиАвто.Ссылка
+
+ИМЕЮЩИЕ
+	КОЛИЧЕСТВО(ЛидыСтавкиАвто.НомерСтроки) &gt; 0
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ РАЗРЕШЕННЫЕ
+	СправочникЛиды.Ссылка КАК Ссылка,
+	СправочникЛиды.ПометкаУдаления КАК ПометкаУдаления,
+	СправочникЛиды.Родитель КАК Родитель,
+	СправочникЛиды.ЭтоГруппа КАК ЭтоГруппа,
+	СправочникЛиды.Код КАК Код,
+	СправочникЛиды.Наименование КАК Наименование,
+	СправочникЛиды.ДатаСоздания КАК ДатаСоздания,
+	СправочникЛиды.Ответственный КАК Ответственный,
+	СправочникЛиды.ИсточникПривлечения КАК ИсточникПривлечения,
+	СправочникЛиды.Комментарий КАК Комментарий,
+	СправочникЛиды.СостояниеЛида КАК СостояниеЛида,
+	СправочникЛиды.СостояниеЛида КАК СостояниеЛидаОтборАрхив,
+	СправочникЛиды.Контрагент КАК КонтрагентОтбор,
+	СвязиКонтрагентЛид.Контрагент КАК Контрагент,
+	СправочникЛиды.ПричинаНеуспешногоЗавершенияРаботы КАК ПричинаНеуспешногоЗавершенияРаботы,
+	СправочникЛиды.ЗаметкиЗавершенияРаботы КАК ЗаметкиЗавершенияРаботы,
+	СправочникЛиды.ОсновныеСведения КАК ОсновныеСведения,
+	СправочникЛиды.Теги.(
+		Ссылка КАК Ссылка,
+		НомерСтроки КАК НомерСтроки,
+		Тег КАК Тег
+	) КАК Теги,
+	СправочникЛиды.Предопределенный КАК Предопределенный,
+	СправочникЛиды.ИмяПредопределенныхДанных КАК ИмяПредопределенныхДанных,
+	СправочникЛиды.ВариантЗавершения КАК ВариантЗавершения,
+	ВЫБОР
+		КОГДА СправочникЛиды.ВариантЗавершения = ЗНАЧЕНИЕ(Перечисление.ВариантЗавершенияРаботыСЛидом.ПереведенВПокупателя)
+			ТОГДА СвязиКонтрагентЛид.Контрагент
+		ИНАЧЕ СправочникЛиды.ПричинаНеуспешногоЗавершенияРаботы
+	КОНЕЦ КАК Результат,
+	ВЫБОР
+		КОГДА НаличиеФайлов.ЕстьФайлы ЕСТЬ NULL
+			ТОГДА 0
+		КОГДА НаличиеФайлов.ЕстьФайлы
+			ТОГДА 1
+		ИНАЧЕ 0
+	КОНЕЦ КАК ЕстьФайлы,
+	СправочникЛиды.ОтветственныйЮрист КАК ОтветственныйЮрист,
+	СправочникЛиды.Организация КАК Организация,
+	СправочникЛиды.Родитель КАК Родитель1,
+	СправочникЛиды.ДоговорУсловие КАК ДоговорУсловие,
+	СправочникЛиды.ДоговорДата КАК ДоговорДата,
+	СправочникЛиды.ДоговорНомер КАК ДоговорНомер,
+	ВЫБОР
+		КОГДА ЕСТЬNULL(НаличиеПрисоединенныхФайлов.Поле1, 0) &gt; 0
+			ТОГДА ИСТИНА
+		ИНАЧЕ ЛОЖЬ
+	КОНЕЦ КАК Оригинал,
+	СправочникЛиды.ДоговорДатаОкончания КАК ДоговорДатаОкончания,
+	СправочникЛиды.Организация.ИНН КАК ОрганизацияИНН,
+	СправочникЛиды.Контрагент.ИНН КАК КонтрагентИНН,
+	СправочникЛиды.ОтсрочкаДней КАК ОтсрочкаДней,
+	СправочникЛиды.ОтсрочкаСумма КАК ОтсрочкаСумма,
+	СправочникЛиды.ПротоколРазногласий КАК ПротоколРазногласий,
+	СправочникЛиды.КакСчет КАК КакСчет,
+	ТекущийСтатус.Дата КАК ДатаПереходаНаСостояние,
+	ВЫБОР
+		КОГДА СканыДоговоров.ВладелецФайла ЕСТЬ NULL
+			ТОГДА ЛОЖЬ
+		ИНАЧЕ ИСТИНА
+	КОНЕЦ КАК НаличиеСканаДоговора,
+	ВЫБОР
+		КОГДА НаличиеСканаПротокола.ВладелецФайла ЕСТЬ NULL
+			ТОГДА ЛОЖЬ
+		ИНАЧЕ ИСТИНА
+	КОНЕЦ КАК НаличиеСканаПротоколаЦен,
+	ВЫБОР
+		КОГДА СканОсобыеУсловия.ВладелецФайла ЕСТЬ NULL
+			ТОГДА ЛОЖЬ
+		ИНАЧЕ ИСТИНА
+	КОНЕЦ КАК НаличиеСканаОсобыеУсловия,
+	ВЫБОР
+		КОГДА НаличиеПерсональныхДанных.ВладелецФайла ЕСТЬ NULL
+			ТОГДА ЛОЖЬ
+		ИНАЧЕ ИСТИНА
+	КОНЕЦ КАК НаличиеПерсональныхДанных,
+	ЕСТЬNULL(НаличиеСкановДопСоглашений.ЕстьСканДопСоглашения, ЛОЖЬ) КАК НаличиеСкановДопСоглашений,
+	ВЫБОР
+		КОГДА НЕ ВЫБОР
+						КОГДА СканыДоговоров.ВладелецФайла ЕСТЬ NULL
+							ТОГДА ЛОЖЬ
+						ИНАЧЕ ИСТИНА
+					КОНЕЦ
+				И СправочникЛиды.СостояниеЛида.РеквизитДопУпорядочивания = 8
+			ТОГДА РАЗНОСТЬДАТ(ТекущийСтатус.Дата, &amp;ТекущаяДата, ДЕНЬ)
+		ИНАЧЕ 0
+	КОНЕЦ КАК ДнейПросрочки,
+	ВЫБОР
+		КОГДА ДатыПоследнихВерсийЛидов.ДатаВерсии ЕСТЬ NULL
+				ИЛИ НЕ(СправочникЛиды.СостояниеЛида.РеквизитДопУпорядочивания МЕЖДУ 1 И 7)
+			ТОГДА ЛОЖЬ
+		ИНАЧЕ ВЫБОР
+				КОГДА РАЗНОСТЬДАТ(ДатыПоследнихВерсийЛидов.ДатаВерсии, &amp;ТекущаяДата, ДЕНЬ) &gt; 1
+					ТОГДА ИСТИНА
+				ИНАЧЕ ЛОЖЬ
+			КОНЕЦ
+	КОНЕЦ КАК НетДействийВТечениеДня,
+	СправочникЛиды.ЭДО КАК ЭДО,
+	СправочникЛиды.НовыйДоговорНерудных КАК НовыйДоговорНерудных,
+	СправочникЛиды.ПредметДоговора КАК ПредметДоговора,
+	ЕСТЬNULL(ПеревозкаМатериаловИнертные.Текст, "") + ЕСТЬNULL(ПеревозкаМатериаловЦемент.Текст, "") + ЕСТЬNULL(ПеревозкаМатериаловАсфальт.Текст, "") + ЕСТЬNULL(ПеревозкаМатериаловТощийБетон.Текст, "") КАК Материал
+ИЗ
+	Справочник.Лиды КАК СправочникЛиды
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.СвязиКонтрагентЛид КАК СвязиКонтрагентЛид
+		ПО (СвязиКонтрагентЛид.Лид = СправочникЛиды.Ссылка)
+		{ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.НаличиеФайлов КАК НаличиеФайлов
+		ПО СправочникЛиды.Ссылка = НаличиеФайлов.ОбъектСФайлами}
+		ЛЕВОЕ СОЕДИНЕНИЕ НаличиеПрисоединенныхФайлов КАК НаличиеПрисоединенныхФайлов
+		ПО (СправочникЛиды.Ссылка = НаличиеПрисоединенныхФайлов.ВладелецФайла)
+		ЛЕВОЕ СОЕДИНЕНИЕ ТекущийСтатус КАК ТекущийСтатус
+		ПО СправочникЛиды.Ссылка = ТекущийСтатус.Ссылка
+		ЛЕВОЕ СОЕДИНЕНИЕ СканыДоговоров КАК СканыДоговоров
+		ПО (СканыДоговоров.ВладелецФайла = СправочникЛиды.Ссылка)
+		ЛЕВОЕ СОЕДИНЕНИЕ НаличиеСканаПротокола КАК НаличиеСканаПротокола
+		ПО (НаличиеСканаПротокола.ВладелецФайла = СправочникЛиды.Ссылка)
+		ЛЕВОЕ СОЕДИНЕНИЕ СканОсобыеУсловия КАК СканОсобыеУсловия
+		ПО (СканОсобыеУсловия.ВладелецФайла = СправочникЛиды.Ссылка)
+		ЛЕВОЕ СОЕДИНЕНИЕ НаличиеСкановДопСоглашений КАК НаличиеСкановДопСоглашений
+		ПО (НаличиеСкановДопСоглашений.Основание = СправочникЛиды.Ссылка)
+		ЛЕВОЕ СОЕДИНЕНИЕ ДатыПоследнихВерсийЛидов КАК ДатыПоследнихВерсийЛидов
+		ПО СправочникЛиды.Ссылка = ДатыПоследнихВерсийЛидов.Объект
+		ЛЕВОЕ СОЕДИНЕНИЕ ПеревозкаМатериаловИнертные КАК ПеревозкаМатериаловИнертные
+		ПО (ПеревозкаМатериаловИнертные.Ссылка = СправочникЛиды.Ссылка)
+		ЛЕВОЕ СОЕДИНЕНИЕ ПеревозкаМатериаловЦемент КАК ПеревозкаМатериаловЦемент
+		ПО (ПеревозкаМатериаловЦемент.Ссылка = СправочникЛиды.Ссылка)
+		ЛЕВОЕ СОЕДИНЕНИЕ ПеревозкаМатериаловАсфальт КАК ПеревозкаМатериаловАсфальт
+		ПО (ПеревозкаМатериаловАсфальт.Ссылка = СправочникЛиды.Ссылка)
+		ЛЕВОЕ СОЕДИНЕНИЕ ПеревозкаМатериаловТощийБетон КАК ПеревозкаМатериаловТощийБетон
+		ПО (ПеревозкаМатериаловТощийБетон.Ссылка = СправочникЛиды.Ссылка)
+		ЛЕВОЕ СОЕДИНЕНИЕ НаличиеПерсональныхДанных КАК НаличиеПерсональныхДанных
+		ПО (НаличиеПерсональныхДанных.ВладелецФайла = СправочникЛиды.Ссылка)
+ГДЕ
+	НЕ СправочникЛиды.ЭтоГруппа</QueryText>
+				<MainTable>Catalog.Лиды</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Ссылка.Основание</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.Лиды.ПустаяСсылка</dcsset:right>
+							<dcsset:viewMode>Inaccessible</dcsset:viewMode>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ОткрытьСводныйСписок" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть сводный список</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть сводный список</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОткрытьСводныйСписок</Action>
+		</Command>
+	</Commands>
+	<Parameters>
+		<Parameter name="ИспользоватьНовуюФорму">
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+			<KeyParameter>true</KeyParameter>
+		</Parameter>
+	</Parameters>
+	<CommandInterface>
+		<CommandBar>
+			<Item>
+				<Command>CommonCommand.Напомнить</Command>
+				<Type>Auto</Type>
+				<CommandGroup>CommandGroup.Органайзер</CommandGroup>
+				<DefaultVisible>false</DefaultVisible>
+			</Item>
+			<Item>
+				<Command>CommonCommand.ДополнительныеСведенияКоманднаяПанель</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormCommandBarImportant</CommandGroup>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</CommandBar>
+	</CommandInterface>
+</Form>

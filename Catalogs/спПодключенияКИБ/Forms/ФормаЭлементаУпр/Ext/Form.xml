@@ -1,0 +1,234 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаДействияФормыПроверитьПодключение" id="32">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ДействияФормыПроверитьПодключение</CommandName>
+				<ExtendedTooltip name="ФормаДействияФормыПроверитьПодключениеРасширеннаяПодсказка" id="33"/>
+			</Button>
+			<Button name="ФормаДействияФормыСоответствияОбъектов" id="34">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ДействияФормыСоответствияОбъектов</CommandName>
+				<ExtendedTooltip name="ФормаДействияФормыСоответствияОбъектовРасширеннаяПодсказка" id="35"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Группа1" id="25">
+			<Group>Horizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="26"/>
+			<ChildItems>
+				<InputField name="Наименование" id="4">
+					<DataPath>Объект.Description</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
+				</InputField>
+				<InputField name="Код" id="1">
+					<DataPath>Объект.Code</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="КодРасширеннаяПодсказка" id="3"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Группа2" id="27">
+			<Group>Horizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="28"/>
+			<ChildItems>
+				<RadioButtonField name="ТипБазыДанных" id="7">
+					<DataPath>Объект.ТипБазыДанных</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Тип базы данных    </v8:content>
+						</v8:item>
+					</Title>
+					<EditMode>EnterOnInput</EditMode>
+					<RadioButtonType>Auto</RadioButtonType>
+					<ChoiceList>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>Файловая</v8:content>
+									</v8:item>
+								</Presentation>
+								<Value xsi:type="xs:string">Файловая</Value>
+							</xr:Value>
+						</xr:Item>
+						<xr:Item>
+							<xr:Presentation/>
+							<xr:CheckState>0</xr:CheckState>
+							<xr:Value xsi:type="FormChoiceListDesTimeValue">
+								<Presentation>
+									<v8:item>
+										<v8:lang>ru</v8:lang>
+										<v8:content>Клиент-серверная</v8:content>
+									</v8:item>
+								</Presentation>
+								<Value xsi:type="xs:string">Клиент-серверная</Value>
+							</xr:Value>
+						</xr:Item>
+					</ChoiceList>
+					<ContextMenu name="ТипБазыДанныхКонтекстноеМеню" id="8"/>
+					<ExtendedTooltip name="ТипБазыДанныхРасширеннаяПодсказка" id="9"/>
+					<Events>
+						<Event name="OnChange">ТипБазыДанныхПриИзменении</Event>
+					</Events>
+				</RadioButtonField>
+			</ChildItems>
+		</UsualGroup>
+		<CheckBoxField name="ЗащищенноеПодключение" id="52">
+			<DataPath>Объект.ЗащищенноеСоединение</DataPath>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="ЗащищенноеПодключениеКонтекстноеМеню" id="53"/>
+			<ExtendedTooltip name="ЗащищенноеПодключениеРасширеннаяПодсказка" id="54"/>
+		</CheckBoxField>
+		<UsualGroup name="сраница" id="36">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сраница</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сраница</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="сраницаРасширеннаяПодсказка" id="37"/>
+			<ChildItems>
+				<InputField name="ПутьКБазеДанных" id="16">
+					<DataPath>Объект.ПутьКБазеДанных</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ChoiceButton>true</ChoiceButton>
+					<ClearButton>true</ClearButton>
+					<ContextMenu name="ПутьКБазеДанныхКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="ПутьКБазеДанныхРасширеннаяПодсказка" id="18"/>
+					<Events>
+						<Event name="StartChoice">ПутьКБазеДанныхНачалоВыбора</Event>
+					</Events>
+				</InputField>
+				<LabelDecoration name="Декорация1" id="29">
+					<ContextMenu name="Декорация1КонтекстноеМеню" id="30"/>
+					<ExtendedTooltip name="Декорация1РасширеннаяПодсказка" id="31"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="сраница1" id="38">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сраница</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сраница</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="сраница1РасширеннаяПодсказка" id="39"/>
+			<ChildItems>
+				<InputField name="ИмяБазы" id="43">
+					<DataPath>Объект.ИмяБазы</DataPath>
+					<ClearButton>true</ClearButton>
+					<ContextMenu name="ИмяБазыКонтекстноеМеню" id="44"/>
+					<ExtendedTooltip name="ИмяБазыРасширеннаяПодсказка" id="45"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="АдресРесурса" id="49">
+			<DataPath>Объект.АдресРесурса</DataPath>
+			<ContextMenu name="АдресРесурсаКонтекстноеМеню" id="50"/>
+			<ExtendedTooltip name="АдресРесурсаРасширеннаяПодсказка" id="51"/>
+		</InputField>
+		<InputField name="АдресСервера" id="40">
+			<DataPath>Объект.АдресСервера</DataPath>
+			<ClearButton>true</ClearButton>
+			<ContextMenu name="АдресСервераКонтекстноеМеню" id="41"/>
+			<ExtendedTooltip name="АдресСервераРасширеннаяПодсказка" id="42"/>
+		</InputField>
+		<InputField name="Логин" id="10">
+			<DataPath>Объект.Логин</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ЛогинКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="ЛогинРасширеннаяПодсказка" id="12"/>
+		</InputField>
+		<InputField name="Пароль" id="13">
+			<DataPath>Объект.Пароль</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ПарольКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="ПарольРасширеннаяПодсказка" id="15"/>
+		</InputField>
+		<InputField name="Протокол" id="46">
+			<DataPath>1/0:5bdbd2f0-3f98-4b33-ac33-c7985f2b586d</DataPath>
+			<ContextMenu name="ПротоколКонтекстноеМеню" id="47"/>
+			<ExtendedTooltip name="ПротоколРасширеннаяПодсказка" id="48"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.спПодключенияКИБ</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ДействияФормыПроверитьПодключение" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Действия формы проверить подключение</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ДействияФормыПроверитьПодключение</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+		<Command name="ДействияФормыСоответствияОбъектов" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Соответствия объектов</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Действия формы соответствия объектов</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ДействияФормыСоответствияОбъектов</Action>
+			<CurrentRowUse>DontUse</CurrentRowUse>
+		</Command>
+	</Commands>
+</Form>

@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Enum uuid="4f413dc2-18b1-4532-8103-50d42e987906">
+		<InternalInfo>
+			<xr:GeneratedType name="EnumRef.спСпособВзешивания" category="Ref">
+				<xr:TypeId>5f62cb0d-3050-4927-84b9-d969f549905f</xr:TypeId>
+				<xr:ValueId>786e41de-3b8e-4929-9615-8098fc7c020a</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="EnumManager.спСпособВзешивания" category="Manager">
+				<xr:TypeId>c0d4c11e-2878-417a-a435-94a18803114d</xr:TypeId>
+				<xr:ValueId>b4a2888a-07d5-48f4-b907-69eceeca7017</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="EnumList.спСпособВзешивания" category="List">
+				<xr:TypeId>ecdffa2b-9907-473b-971c-e42bd9953513</xr:TypeId>
+				<xr:ValueId>49afe846-b6d5-446e-b49a-1b2e66ae2844</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+		<Properties>
+			<Name>спСпособВзешивания</Name>
+			<Synonym>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сп способ взешивания</v8:content>
+				</v8:item>
+			</Synonym>
+			<Comment/>
+			<UseStandardCommands>false</UseStandardCommands>
+			<Characteristics/>
+			<QuickChoice>true</QuickChoice>
+			<ChoiceMode>BothWays</ChoiceMode>
+			<DefaultListForm/>
+			<DefaultChoiceForm/>
+			<AuxiliaryListForm/>
+			<AuxiliaryChoiceForm/>
+			<ListPresentation/>
+			<ExtendedListPresentation/>
+			<Explanation/>
+			<ChoiceHistoryOnInput>Auto</ChoiceHistoryOnInput>
+		</Properties>
+		<ChildObjects>
+			<EnumValue uuid="7c44c872-4d2d-4f76-95b6-cac331739c04">
+				<Properties>
+					<Name>С</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наши</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment>СвоиВесы</Comment>
+				</Properties>
+			</EnumValue>
+			<EnumValue uuid="82ca6ada-1eb8-4fa1-9d91-17f21c387d2f">
+				<Properties>
+					<Name>К</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Контрагента</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment>ВесыКонтрагента</Comment>
+				</Properties>
+			</EnumValue>
+		</ChildObjects>
+	</Enum>
+</MetaDataObject>

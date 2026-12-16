@@ -1,0 +1,1768 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<CommandBarLocation>Top</CommandBarLocation>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаСоздать" id="9">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.Создать</CommandName>
+				<ExtendedTooltip name="ФормаСоздатьРасширеннаяПодсказка" id="10"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Отборы" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отборы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отборы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>AlwaysHorizontal</Group>
+			<ControlRepresentation>Picture</ControlRepresentation>
+			<ExtendedTooltip name="ОтборыРасширеннаяПодсказка" id="8"/>
+			<ChildItems>
+				<UsualGroup name="ОтборыСтандарт" id="268">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отборы стандарт</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Отборы стандарт</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>AlwaysHorizontal</Group>
+					<Representation>None</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ОтборыСтандартРасширеннаяПодсказка" id="269"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаСписок" id="298">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа список</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа список</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаСписокРасширеннаяПодсказка" id="299"/>
+							<ChildItems>
+								<Table name="Контрагенты" id="278">
+									<Representation>List</Representation>
+									<Height>3</Height>
+									<Header>false</Header>
+									<HorizontalLines>false</HorizontalLines>
+									<VerticalLines>false</VerticalLines>
+									<AutoInsertNewRow>true</AutoInsertNewRow>
+									<DataPath>Контрагенты</DataPath>
+									<RowPictureDataPath>Контрагенты.Picture</RowPictureDataPath>
+									<ContextMenu name="КонтрагентыКонтекстноеМеню" id="279"/>
+									<AutoCommandBar name="КонтрагентыКоманднаяПанель" id="280">
+										<ChildItems>
+											<Button name="КонтрагентыОчиститьСписок" id="294">
+												<Type>CommandBarButton</Type>
+												<CommandName>Form.Command.ОчиститьСписок</CommandName>
+												<ExtendedTooltip name="КонтрагентыОчиститьСписокРасширеннаяПодсказка" id="295"/>
+											</Button>
+										</ChildItems>
+									</AutoCommandBar>
+									<ExtendedTooltip name="КонтрагентыРасширеннаяПодсказка" id="281"/>
+									<SearchStringAddition name="КонтрагентыСтрокаПоиска" id="282">
+										<AdditionSource>
+											<Item>Контрагенты</Item>
+											<Type>SearchStringRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="КонтрагентыСтрокаПоискаКонтекстноеМеню" id="283"/>
+										<ExtendedTooltip name="КонтрагентыСтрокаПоискаРасширеннаяПодсказка" id="284"/>
+									</SearchStringAddition>
+									<ViewStatusAddition name="КонтрагентыСостояниеПросмотра" id="285">
+										<AdditionSource>
+											<Item>Контрагенты</Item>
+											<Type>ViewStatusRepresentation</Type>
+										</AdditionSource>
+										<ContextMenu name="КонтрагентыСостояниеПросмотраКонтекстноеМеню" id="286"/>
+										<ExtendedTooltip name="КонтрагентыСостояниеПросмотраРасширеннаяПодсказка" id="287"/>
+									</ViewStatusAddition>
+									<SearchControlAddition name="КонтрагентыУправлениеПоиском" id="288">
+										<AdditionSource>
+											<Item>Контрагенты</Item>
+											<Type>SearchControl</Type>
+										</AdditionSource>
+										<ContextMenu name="КонтрагентыУправлениеПоискомКонтекстноеМеню" id="289"/>
+										<ExtendedTooltip name="КонтрагентыУправлениеПоискомРасширеннаяПодсказка" id="290"/>
+									</SearchControlAddition>
+									<Events>
+										<Event name="ValueChoice">КонтрагентыВыборЗначения</Event>
+										<Event name="ChoiceProcessing">КонтрагентыОбработкаВыбора</Event>
+										<Event name="OnChange">КонтрагентыПриИзменении</Event>
+									</Events>
+									<ChildItems>
+										<InputField name="КонтрагентыЗначение" id="291">
+											<DataPath>Контрагенты.Value</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="КонтрагентыЗначениеКонтекстноеМеню" id="292"/>
+											<ExtendedTooltip name="КонтрагентыЗначениеРасширеннаяПодсказка" id="293"/>
+										</InputField>
+									</ChildItems>
+								</Table>
+								<Button name="Заполнить" id="296">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.Заполнить</CommandName>
+									<ExtendedTooltip name="ЗаполнитьРасширеннаяПодсказка" id="297"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Группа2" id="302">
+							<Group>Vertical</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="303"/>
+							<ChildItems>
+								<UsualGroup name="Группа1" id="300">
+									<Group>Vertical</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="301"/>
+									<ChildItems>
+										<InputField name="Направление" id="4">
+											<DataPath>Объект.Направление</DataPath>
+											<ListChoiceMode>true</ListChoiceMode>
+											<EditTextUpdate>DontUse</EditTextUpdate>
+											<ChoiceList>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>АБН</v8:content>
+															</v8:item>
+														</Presentation>
+														<Value xsi:type="xs:string">АБН</Value>
+													</xr:Value>
+												</xr:Item>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Автопредприятие</v8:content>
+															</v8:item>
+														</Presentation>
+														<Value xsi:type="xs:string">Автопредприятие</Value>
+													</xr:Value>
+												</xr:Item>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Бетон</v8:content>
+															</v8:item>
+														</Presentation>
+														<Value xsi:type="xs:string">Бетон</Value>
+													</xr:Value>
+												</xr:Item>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Автопредприятие Инертные</v8:content>
+															</v8:item>
+														</Presentation>
+														<Value xsi:type="xs:string">Автопредприятия: инертные</Value>
+													</xr:Value>
+												</xr:Item>
+												<xr:Item>
+													<xr:Presentation/>
+													<xr:CheckState>0</xr:CheckState>
+													<xr:Value xsi:type="FormChoiceListDesTimeValue">
+														<Presentation>
+															<v8:item>
+																<v8:lang>ru</v8:lang>
+																<v8:content>Автопредприятие цемент</v8:content>
+															</v8:item>
+														</Presentation>
+														<Value xsi:type="xs:string">Автопредприятие цемент</Value>
+													</xr:Value>
+												</xr:Item>
+											</ChoiceList>
+											<ContextMenu name="НаправлениеКонтекстноеМеню" id="5"/>
+											<ExtendedTooltip name="НаправлениеРасширеннаяПодсказка" id="6"/>
+											<Events>
+												<Event name="OnChange">НаправлениеПриИзменении</Event>
+												<Event name="AutoComplete">НаправлениеАвтоПодбор</Event>
+												<Event name="StartChoice">НаправлениеНачалоВыбора</Event>
+												<Event name="TextEditEnd">НаправлениеОкончаниеВводаТекста</Event>
+											</Events>
+										</InputField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ПараметрыРасширенные" id="270">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Параметры</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Параметры расширенные</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<ControlRepresentation>Picture</ControlRepresentation>
+									<ExtendedTooltip name="ПараметрыРасширенныеРасширеннаяПодсказка" id="271"/>
+									<ChildItems>
+										<CheckBoxField name="Утверждение" id="272">
+											<DataPath>Утверждение</DataPath>
+											<Visible>false</Visible>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="УтверждениеКонтекстноеМеню" id="273"/>
+											<ExtendedTooltip name="УтверждениеРасширеннаяПодсказка" id="274"/>
+										</CheckBoxField>
+										<CheckBoxField name="ФормироватьДокументы" id="275">
+											<DataPath>ФормироватьДокументы</DataPath>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ФормироватьДокументыКонтекстноеМеню" id="276"/>
+											<ExtendedTooltip name="ФормироватьДокументыРасширеннаяПодсказка" id="277"/>
+											<Events>
+												<Event name="OnChange">ФормироватьДокументыПриИзменении</Event>
+											</Events>
+										</CheckBoxField>
+										<CheckBoxField name="ПечатьПакетаДокументов" id="330">
+											<DataPath>ПечатьПакетаДокументов</DataPath>
+											<Enabled>false</Enabled>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ПечатьПакетаДокументовКонтекстноеМеню" id="331"/>
+											<ExtendedTooltip name="ПечатьПакетаДокументовРасширеннаяПодсказка" id="332"/>
+										</CheckBoxField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Договоры" id="55">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Договоры</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Договоры</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<ExtendedTooltip name="ДоговорыРасширеннаяПодсказка" id="56"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаПереход" id="345">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа переход</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Группа переход</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>AlwaysHorizontal</Group>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаПереходРасширеннаяПодсказка" id="346"/>
+					<ChildItems>
+						<InputField name="НаправлениеПерехода" id="342">
+							<DataPath>НаправлениеПерехода</DataPath>
+							<Visible>false</Visible>
+							<DropListButton>true</DropListButton>
+							<ChoiceList>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Автопредприятия: инертные</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:string">Автопредприятия: инертные</Value>
+									</xr:Value>
+								</xr:Item>
+								<xr:Item>
+									<xr:Presentation/>
+									<xr:CheckState>0</xr:CheckState>
+									<xr:Value xsi:type="FormChoiceListDesTimeValue">
+										<Presentation>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Автопредприятие цемент</v8:content>
+											</v8:item>
+										</Presentation>
+										<Value xsi:type="xs:string">Автопредприятие цемент</Value>
+									</xr:Value>
+								</xr:Item>
+							</ChoiceList>
+							<ContextMenu name="НаправлениеПереходаКонтекстноеМеню" id="343"/>
+							<ExtendedTooltip name="НаправлениеПереходаРасширеннаяПодсказка" id="344"/>
+							<Events>
+								<Event name="OnChange">НаправлениеПереходаПриИзменении</Event>
+							</Events>
+						</InputField>
+						<Button name="Переход" id="347">
+							<Type>UsualButton</Type>
+							<Visible>false</Visible>
+							<CommandName>Form.Command.Переход</CommandName>
+							<ExtendedTooltip name="ПереходРасширеннаяПодсказка" id="348"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+				<Table name="Договора" id="30">
+					<ChangeRowSet>false</ChangeRowSet>
+					<ChangeRowOrder>false</ChangeRowOrder>
+					<SelectionMode>SingleRow</SelectionMode>
+					<AutoInsertNewRow>true</AutoInsertNewRow>
+					<EnableStartDrag>true</EnableStartDrag>
+					<EnableDrag>true</EnableDrag>
+					<DataPath>Объект.Договора</DataPath>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="ДоговораКонтекстноеМеню" id="31"/>
+					<AutoCommandBar name="ДоговораКоманднаяПанель" id="32">
+						<ChildItems>
+							<Button name="ДоговораОтметитьВсе" id="62">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Command.ОтметитьВсе</CommandName>
+								<Picture>
+									<xr:Ref>StdPicture.CheckAll</xr:Ref>
+									<xr:LoadTransparent>true</xr:LoadTransparent>
+								</Picture>
+								<ExtendedTooltip name="ДоговораОтметитьВсеРасширеннаяПодсказка" id="63"/>
+							</Button>
+							<Button name="ДоговораСнятьВсе" id="60">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Command.СнятьВсе</CommandName>
+								<Picture>
+									<xr:Ref>StdPicture.UncheckAll</xr:Ref>
+									<xr:LoadTransparent>true</xr:LoadTransparent>
+								</Picture>
+								<ExtendedTooltip name="ДоговораСнятьВсеРасширеннаяПодсказка" id="61"/>
+							</Button>
+						</ChildItems>
+					</AutoCommandBar>
+					<ExtendedTooltip name="ДоговораРасширеннаяПодсказка" id="33"/>
+					<SearchStringAddition name="ДоговораСтрокаПоиска" id="34">
+						<AdditionSource>
+							<Item>Договора</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ДоговораСтрокаПоискаКонтекстноеМеню" id="35"/>
+						<ExtendedTooltip name="ДоговораСтрокаПоискаРасширеннаяПодсказка" id="36"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="ДоговораСостояниеПросмотра" id="37">
+						<AdditionSource>
+							<Item>Договора</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ДоговораСостояниеПросмотраКонтекстноеМеню" id="38"/>
+						<ExtendedTooltip name="ДоговораСостояниеПросмотраРасширеннаяПодсказка" id="39"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="ДоговораУправлениеПоиском" id="40">
+						<AdditionSource>
+							<Item>Договора</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="ДоговораУправлениеПоискомКонтекстноеМеню" id="41"/>
+						<ExtendedTooltip name="ДоговораУправлениеПоискомРасширеннаяПодсказка" id="42"/>
+					</SearchControlAddition>
+					<ChildItems>
+						<CheckBoxField name="ДоговораПометка" id="52">
+							<DataPath>Объект.Договора.Пометка</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ДоговораПометкаКонтекстноеМеню" id="53"/>
+							<ExtendedTooltip name="ДоговораПометкаРасширеннаяПодсказка" id="54"/>
+						</CheckBoxField>
+						<LabelField name="ДоговораДоговорОрганизация" id="57">
+							<DataPath>Объект.Договора.Договор.Организация</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ДоговораДоговорОрганизацияКонтекстноеМеню" id="58"/>
+							<ExtendedTooltip name="ДоговораДоговорОрганизацияРасширеннаяПодсказка" id="59"/>
+						</LabelField>
+						<InputField name="ДоговораДоговор" id="46">
+							<DataPath>Объект.Договора.Договор</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<DropListButton>false</DropListButton>
+							<ChoiceButton>false</ChoiceButton>
+							<CreateButton>false</CreateButton>
+							<QuickChoice>false</QuickChoice>
+							<TextEdit>false</TextEdit>
+							<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+							<ContextMenu name="ДоговораДоговорКонтекстноеМеню" id="47"/>
+							<ExtendedTooltip name="ДоговораДоговорРасширеннаяПодсказка" id="48"/>
+							<Events>
+								<Event name="StartChoice">ДоговораДоговорНачалоВыбора</Event>
+								<Event name="Opening">ДоговораДоговорОткрытие</Event>
+								<Event name="StartListChoice">ДоговораДоговорНачалоВыбораИзСписка</Event>
+							</Events>
+						</InputField>
+						<LabelField name="ДоговораДоговорКод" id="49">
+							<DataPath>Объект.Договора.Договор.Code</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>ID</v8:content>
+								</v8:item>
+							</Title>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ДоговораДоговорКодКонтекстноеМеню" id="50"/>
+							<ExtendedTooltip name="ДоговораДоговорКодРасширеннаяПодсказка" id="51"/>
+						</LabelField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="Служебные" id="266">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Служебные</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Служебные</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Group>Vertical</Group>
+			<ExtendedTooltip name="СлужебныеРасширеннаяПодсказка" id="267"/>
+			<ChildItems>
+				<Button name="ПоказатьКалькулятор" id="247">
+					<Type>UsualButton</Type>
+					<CommandName>Form.Command.ПоказатьКалькулятор</CommandName>
+					<ExtendedTooltip name="ПоказатьКалькуляторРасширеннаяПодсказка" id="248"/>
+				</Button>
+				<UsualGroup name="Калькулятор" id="245">
+					<Visible>false</Visible>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Калькулятор</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Калькулятор</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="КалькуляторРасширеннаяПодсказка" id="246"/>
+					<ChildItems>
+						<UsualGroup name="ПараметрыКалькулятора" id="255">
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Параметры калькулятора</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<ExtendedTooltip name="ПараметрыКалькулятораРасширеннаяПодсказка" id="256"/>
+							<ChildItems>
+								<InputField name="Число" id="249">
+									<DataPath>Число</DataPath>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>15</MaxWidth>
+									<ContextMenu name="ЧислоКонтекстноеМеню" id="250"/>
+									<ExtendedTooltip name="ЧислоРасширеннаяПодсказка" id="251"/>
+								</InputField>
+								<InputField name="ОкруглитьДо" id="252">
+									<DataPath>ОкруглитьДо</DataPath>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<MaxWidth>15</MaxWidth>
+									<ListChoiceMode>true</ListChoiceMode>
+									<ChoiceList>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>1</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:string">1</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>5</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:string">5</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>10</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:string">10</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>Не округлять</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:string">0</Value>
+											</xr:Value>
+										</xr:Item>
+									</ChoiceList>
+									<ContextMenu name="ОкруглитьДоКонтекстноеМеню" id="253"/>
+									<ExtendedTooltip name="ОкруглитьДоРасширеннаяПодсказка" id="254"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Команды" id="257">
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Команды</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<ExtendedTooltip name="КомандыРасширеннаяПодсказка" id="258"/>
+							<ChildItems>
+								<Button name="КалькуляторПрибавить" id="259">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.КалькуляторПрибавить</CommandName>
+									<ExtendedTooltip name="КалькуляторПрибавитьРасширеннаяПодсказка" id="260"/>
+								</Button>
+								<Button name="КалькуляторУмножить" id="261">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.КалькуляторУмножить</CommandName>
+									<ExtendedTooltip name="КалькуляторУмножитьРасширеннаяПодсказка" id="262"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+				<InputField name="ДатаДопСоглашений" id="263">
+					<DataPath>ДатаДопСоглашений</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата соглашений</v8:content>
+						</v8:item>
+					</Title>
+					<TitleLocation>Top</TitleLocation>
+					<AutoMarkIncomplete>true</AutoMarkIncomplete>
+					<ContextMenu name="ДатаДопСоглашенийКонтекстноеМеню" id="264"/>
+					<ExtendedTooltip name="ДатаДопСоглашенийРасширеннаяПодсказка" id="265"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<Pages name="СтраницыДопСоглашений" id="64">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы доп соглашений</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страницы доп соглашений</v8:content>
+				</v8:item>
+			</ToolTip>
+			<PagesRepresentation>None</PagesRepresentation>
+			<ExtendedTooltip name="СтраницыДопСоглашенийРасширеннаяПодсказка" id="65"/>
+			<ChildItems>
+				<Page name="Автопредприятие" id="66">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Автопредприятие</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Автопредприятие</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="АвтопредприятиеРасширеннаяПодсказка" id="67"/>
+					<ChildItems>
+						<LabelField name="ШаблонАвтопредприятие" id="236">
+							<DataPath>ШаблонАвтопредприятие</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Шаблон доп. соглашения "АВТОПРЕДПРИЯТИЕ"</v8:content>
+								</v8:item>
+							</Title>
+							<TitleTextColor>style:AccentColor</TitleTextColor>
+							<TitleFont ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+							<TitleLocation>Bottom</TitleLocation>
+							<ContextMenu name="ШаблонАвтопредприятиеКонтекстноеМеню" id="237"/>
+							<ExtendedTooltip name="ШаблонАвтопредприятиеРасширеннаяПодсказка" id="238"/>
+						</LabelField>
+						<UsualGroup name="ВариантыРасчетаНДСАвто" id="382">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Варианты расчета НДСАвто</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Варианты расчета НДСАвто</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ВариантыРасчетаНДСАвтоРасширеннаяПодсказка" id="383"/>
+							<ChildItems>
+								<InputField name="ВариантРасчетаНДСАвто" id="233">
+									<DataPath>Объект.ВариантРасчетаНДС</DataPath>
+									<ContextMenu name="ВариантРасчетаНДСАвтоКонтекстноеМеню" id="234"/>
+									<ExtendedTooltip name="ВариантРасчетаНДСАвтоРасширеннаяПодсказка" id="235"/>
+									<Events>
+										<Event name="OnChange">ВариантРасчетаНДСАвтоПриИзменении</Event>
+									</Events>
+								</InputField>
+								<RadioButtonField name="СтавкиНДСАвто" id="384">
+									<DataPath>СтавкиНДСАвто</DataPath>
+									<Visible>false</Visible>
+									<TitleLocation>None</TitleLocation>
+									<RadioButtonType>Auto</RadioButtonType>
+									<ChoiceList>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>0%</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:decimal">0</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>5%</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:decimal">5</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>22%</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:decimal">22</Value>
+											</xr:Value>
+										</xr:Item>
+									</ChoiceList>
+									<ContextMenu name="СтавкиНДСАвтоКонтекстноеМеню" id="385"/>
+									<ExtendedTooltip name="СтавкиНДСАвтоРасширеннаяПодсказка" id="386"/>
+									<Events>
+										<Event name="OnChange">СтавкиНДСАвтоПриИзменении</Event>
+									</Events>
+								</RadioButtonField>
+							</ChildItems>
+						</UsualGroup>
+						<Table name="СтавкиАвто" id="68">
+							<ChangeRowSet>false</ChangeRowSet>
+							<ChangeRowOrder>false</ChangeRowOrder>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Объект.СтавкиАвто</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="СтавкиАвтоКонтекстноеМеню" id="69"/>
+							<AutoCommandBar name="СтавкиАвтоКоманднаяПанель" id="70">
+								<ChildItems>
+									<Button name="СтавкиАвтоЗаполнитьИзДоговораСтавкиАвто" id="229">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ЗаполнитьИзДоговораСтавкиАвто</CommandName>
+										<ExtendedTooltip name="СтавкиАвтоЗаполнитьИзДоговораСтавкиАвтоРасширеннаяПодсказка" id="230"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="СтавкиАвтоРасширеннаяПодсказка" id="71"/>
+							<SearchStringAddition name="СтавкиАвтоСтрокаПоиска" id="72">
+								<AdditionSource>
+									<Item>СтавкиАвто</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СтавкиАвтоСтрокаПоискаКонтекстноеМеню" id="73"/>
+								<ExtendedTooltip name="СтавкиАвтоСтрокаПоискаРасширеннаяПодсказка" id="74"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="СтавкиАвтоСостояниеПросмотра" id="75">
+								<AdditionSource>
+									<Item>СтавкиАвто</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СтавкиАвтоСостояниеПросмотраКонтекстноеМеню" id="76"/>
+								<ExtendedTooltip name="СтавкиАвтоСостояниеПросмотраРасширеннаяПодсказка" id="77"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="СтавкиАвтоУправлениеПоиском" id="78">
+								<AdditionSource>
+									<Item>СтавкиАвто</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="СтавкиАвтоУправлениеПоискомКонтекстноеМеню" id="79"/>
+								<ExtendedTooltip name="СтавкиАвтоУправлениеПоискомРасширеннаяПодсказка" id="80"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="OnActivateRow">СтавкиАвтоПриАктивизацииСтроки</Event>
+							</Events>
+							<ChildItems>
+								<LabelField name="СтавкиАвтоНомерСтроки" id="81">
+									<DataPath>Объект.СтавкиАвто.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтавкиАвтоНомерСтрокиКонтекстноеМеню" id="82"/>
+									<ExtendedTooltip name="СтавкиАвтоНомерСтрокиРасширеннаяПодсказка" id="83"/>
+								</LabelField>
+								<InputField name="СтавкиАвтоРасстояние" id="84">
+									<DataPath>Объект.СтавкиАвто.Расстояние</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтавкиАвтоРасстояниеКонтекстноеМеню" id="85"/>
+									<ExtendedTooltip name="СтавкиАвтоРасстояниеРасширеннаяПодсказка" id="86"/>
+								</InputField>
+								<InputField name="СтавкиАвтоЦена" id="87">
+									<DataPath>Объект.СтавкиАвто.Цена</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтавкиАвтоЦенаКонтекстноеМеню" id="88"/>
+									<ExtendedTooltip name="СтавкиАвтоЦенаРасширеннаяПодсказка" id="89"/>
+									<Events>
+										<Event name="OnChange">СтавкиАвтоЦенаПриИзменении</Event>
+									</Events>
+								</InputField>
+								<InputField name="СтавкиАвтоСтавкаНДС" id="90">
+									<DataPath>Объект.СтавкиАвто.СтавкаНДС</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтавкиАвтоСтавкаНДСКонтекстноеМеню" id="91"/>
+									<ExtendedTooltip name="СтавкиАвтоСтавкаНДСРасширеннаяПодсказка" id="92"/>
+									<Events>
+										<Event name="OnChange">СтавкиАвтоСтавкаНДСПриИзменении</Event>
+									</Events>
+								</InputField>
+								<InputField name="СтавкиАвтоЦенаБезЗаправкиТопливом" id="379">
+									<DataPath>Объект.СтавкиАвто.ЦенаБезЗаправкиТопливом</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтавкиАвтоЦенаБезЗаправкиТопливомКонтекстноеМеню" id="380"/>
+									<ExtendedTooltip name="СтавкиАвтоЦенаБезЗаправкиТопливомРасширеннаяПодсказка" id="381"/>
+								</InputField>
+								<InputField name="СтавкиАвтоЦенаСБезНДС" id="93">
+									<DataPath>Объект.СтавкиАвто.ЦенаСБезНДС</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтавкиАвтоЦенаСБезНДСКонтекстноеМеню" id="94"/>
+									<ExtendedTooltip name="СтавкиАвтоЦенаСБезНДСРасширеннаяПодсказка" id="95"/>
+									<Events>
+										<Event name="OnChange">СтавкиАвтоЦенаСБезНДСПриИзменении</Event>
+									</Events>
+								</InputField>
+								<InputField name="СтавкиАвтоСуммаНДС" id="96">
+									<DataPath>Объект.СтавкиАвто.СуммаНДС</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтавкиАвтоСуммаНДСКонтекстноеМеню" id="97"/>
+									<ExtendedTooltip name="СтавкиАвтоСуммаНДСРасширеннаяПодсказка" id="98"/>
+								</InputField>
+								<InputField name="СтавкиАвтоПроцентСтавки" id="99">
+									<DataPath>Объект.СтавкиАвто.ПроцентСтавки</DataPath>
+									<Visible>false</Visible>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтавкиАвтоПроцентСтавкиКонтекстноеМеню" id="100"/>
+									<ExtendedTooltip name="СтавкиАвтоПроцентСтавкиРасширеннаяПодсказка" id="101"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="АБН" id="102">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>АБН</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>АБН</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="АБНРасширеннаяПодсказка" id="103"/>
+					<ChildItems>
+						<UsualGroup name="ВариантыРасчетаНДСАБН" id="387">
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Варианты расчета НДСАБН</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ВариантыРасчетаНДСАБНРасширеннаяПодсказка" id="388"/>
+							<ChildItems>
+								<InputField name="ВариантРасчетаНДСАБН" id="242">
+									<DataPath>Объект.ВариантРасчетаНДС</DataPath>
+									<ContextMenu name="ВариантРасчетаНДСАБНКонтекстноеМеню" id="243"/>
+									<ExtendedTooltip name="ВариантРасчетаНДСАБНРасширеннаяПодсказка" id="244"/>
+									<Events>
+										<Event name="OnChange">ВариантРасчетаНДСАБНПриИзменении</Event>
+									</Events>
+								</InputField>
+								<RadioButtonField name="СтавкиНДСАБН" id="389">
+									<DataPath>СтавкиНДСАБН</DataPath>
+									<Visible>false</Visible>
+									<TitleLocation>None</TitleLocation>
+									<RadioButtonType>Auto</RadioButtonType>
+									<ChoiceList>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>0%</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:decimal">0</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>5%</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:decimal">5</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>22%</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:decimal">22</Value>
+											</xr:Value>
+										</xr:Item>
+									</ChoiceList>
+									<ContextMenu name="СтавкиНДСАБНКонтекстноеМеню" id="390"/>
+									<ExtendedTooltip name="СтавкиНДСАБНРасширеннаяПодсказка" id="391"/>
+									<Events>
+										<Event name="OnChange">СтавкиНДСАБНПриИзменении</Event>
+									</Events>
+								</RadioButtonField>
+							</ChildItems>
+						</UsualGroup>
+						<LabelField name="ШаблонАБН" id="239">
+							<DataPath>ШаблонАБН</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Шаблон доп. соглашения "АБН"</v8:content>
+								</v8:item>
+							</Title>
+							<TitleTextColor>style:AccentColor</TitleTextColor>
+							<TitleFont ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+							<TitleLocation>Bottom</TitleLocation>
+							<ContextMenu name="ШаблонАБНКонтекстноеМеню" id="240"/>
+							<ExtendedTooltip name="ШаблонАБНРасширеннаяПодсказка" id="241"/>
+						</LabelField>
+						<Table name="ЦеныАБН" id="104">
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Объект.ЦеныАБН</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ЦеныАБНКонтекстноеМеню" id="105"/>
+							<AutoCommandBar name="ЦеныАБНКоманднаяПанель" id="106">
+								<ChildItems>
+									<Button name="ЦеныАБНЗаполнитьИзДоговораАБН" id="231">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ЗаполнитьИзДоговораАБН</CommandName>
+										<ExtendedTooltip name="ЦеныАБНЗаполнитьИзДоговораАБНРасширеннаяПодсказка" id="232"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ЦеныАБНРасширеннаяПодсказка" id="107"/>
+							<SearchStringAddition name="ЦеныАБНСтрокаПоиска" id="108">
+								<AdditionSource>
+									<Item>ЦеныАБН</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ЦеныАБНСтрокаПоискаКонтекстноеМеню" id="109"/>
+								<ExtendedTooltip name="ЦеныАБНСтрокаПоискаРасширеннаяПодсказка" id="110"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ЦеныАБНСостояниеПросмотра" id="111">
+								<AdditionSource>
+									<Item>ЦеныАБН</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ЦеныАБНСостояниеПросмотраКонтекстноеМеню" id="112"/>
+								<ExtendedTooltip name="ЦеныАБНСостояниеПросмотраРасширеннаяПодсказка" id="113"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ЦеныАБНУправлениеПоиском" id="114">
+								<AdditionSource>
+									<Item>ЦеныАБН</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ЦеныАБНУправлениеПоискомКонтекстноеМеню" id="115"/>
+								<ExtendedTooltip name="ЦеныАБНУправлениеПоискомРасширеннаяПодсказка" id="116"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="OnActivateRow">ЦеныАБНПриАктивизацииСтроки</Event>
+							</Events>
+							<ChildItems>
+								<ColumnGroup name="ЦеныАБНГруппа4" id="219">
+									<ExtendedTooltip name="ЦеныАБНГруппа4РасширеннаяПодсказка" id="220"/>
+									<ChildItems>
+										<InputField name="ЦеныАБННоменклатураАБН" id="120">
+											<DataPath>Объект.ЦеныАБН.НоменклатураАБН</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ЦеныАБННоменклатураАБНКонтекстноеМеню" id="121"/>
+											<ExtendedTooltip name="ЦеныАБННоменклатураАБНРасширеннаяПодсказка" id="122"/>
+										</InputField>
+										<InputField name="ЦеныАБНПлощадкаДляУстановки" id="123">
+											<DataPath>Объект.ЦеныАБН.ПлощадкаДляУстановки</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ЦеныАБНПлощадкаДляУстановкиКонтекстноеМеню" id="124"/>
+											<ExtendedTooltip name="ЦеныАБНПлощадкаДляУстановкиРасширеннаяПодсказка" id="125"/>
+										</InputField>
+									</ChildItems>
+								</ColumnGroup>
+								<ColumnGroup name="ЦеныАБНГруппа5" id="221">
+									<ExtendedTooltip name="ЦеныАБНГруппа5РасширеннаяПодсказка" id="222"/>
+									<ChildItems>
+										<InputField name="ЦеныАБНСтоимостьСмены" id="132">
+											<DataPath>Объект.ЦеныАБН.СтоимостьСмены</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ЦеныАБНСтоимостьСменыКонтекстноеМеню" id="133"/>
+											<ExtendedTooltip name="ЦеныАБНСтоимостьСменыРасширеннаяПодсказка" id="134"/>
+											<Events>
+												<Event name="OnChange">ЦеныАБНСтоимостьСменыПриИзменении</Event>
+											</Events>
+										</InputField>
+										<InputField name="ЦеныАБНСтоимостьЧаса" id="135">
+											<DataPath>Объект.ЦеныАБН.СтоимостьЧаса</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ЦеныАБНСтоимостьЧасаКонтекстноеМеню" id="136"/>
+											<ExtendedTooltip name="ЦеныАБНСтоимостьЧасаРасширеннаяПодсказка" id="137"/>
+											<Events>
+												<Event name="OnChange">ЦеныАБНСтоимостьЧасаПриИзменении</Event>
+											</Events>
+										</InputField>
+									</ChildItems>
+								</ColumnGroup>
+								<InputField name="ЦеныАБНТипБетононасоса" id="339">
+									<DataPath>Объект.ЦеныАБН.ТипБетононасоса</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ЦеныАБНТипБетононасосаКонтекстноеМеню" id="340"/>
+									<ExtendedTooltip name="ЦеныАБНТипБетононасосаРасширеннаяПодсказка" id="341"/>
+								</InputField>
+								<InputField name="ЦеныАБНСтавкаНДС" id="138">
+									<DataPath>Объект.ЦеныАБН.СтавкаНДС</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ЦеныАБНСтавкаНДСКонтекстноеМеню" id="139"/>
+									<ExtendedTooltip name="ЦеныАБНСтавкаНДСРасширеннаяПодсказка" id="140"/>
+									<Events>
+										<Event name="OnChange">ЦеныАБНСтавкаНДСПриИзменении</Event>
+									</Events>
+								</InputField>
+								<ColumnGroup name="ЦеныАБНГруппа6" id="223">
+									<ExtendedTooltip name="ЦеныАБНГруппа6РасширеннаяПодсказка" id="224"/>
+									<ChildItems>
+										<InputField name="ЦеныАБНЦенаСБезНДССмена" id="150">
+											<DataPath>Объект.ЦеныАБН.ЦенаСБезНДССмена</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ЦеныАБНЦенаСБезНДССменаКонтекстноеМеню" id="151"/>
+											<ExtendedTooltip name="ЦеныАБНЦенаСБезНДССменаРасширеннаяПодсказка" id="152"/>
+											<Events>
+												<Event name="OnChange">ЦеныАБНЦенаСБезНДССменаПриИзменении</Event>
+											</Events>
+										</InputField>
+										<InputField name="ЦеныАБНЦенаСБезНДСЧас" id="153">
+											<DataPath>Объект.ЦеныАБН.ЦенаСБезНДСЧас</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ЦеныАБНЦенаСБезНДСЧасКонтекстноеМеню" id="154"/>
+											<ExtendedTooltip name="ЦеныАБНЦенаСБезНДСЧасРасширеннаяПодсказка" id="155"/>
+											<Events>
+												<Event name="OnChange">ЦеныАБНЦенаСБезНДСЧасПриИзменении</Event>
+											</Events>
+										</InputField>
+									</ChildItems>
+								</ColumnGroup>
+								<ColumnGroup name="ЦеныАБНГруппа7" id="225">
+									<ExtendedTooltip name="ЦеныАБНГруппа7РасширеннаяПодсказка" id="226"/>
+									<ChildItems>
+										<InputField name="ЦеныАБНСуммаНДССмена" id="144">
+											<DataPath>Объект.ЦеныАБН.СуммаНДССмена</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ЦеныАБНСуммаНДССменаКонтекстноеМеню" id="145"/>
+											<ExtendedTooltip name="ЦеныАБНСуммаНДССменаРасширеннаяПодсказка" id="146"/>
+										</InputField>
+										<InputField name="ЦеныАБНСуммаНДСЧас" id="147">
+											<DataPath>Объект.ЦеныАБН.СуммаНДСЧас</DataPath>
+											<ReadOnly>true</ReadOnly>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ЦеныАБНСуммаНДСЧасКонтекстноеМеню" id="148"/>
+											<ExtendedTooltip name="ЦеныАБНСуммаНДСЧасРасширеннаяПодсказка" id="149"/>
+										</InputField>
+									</ChildItems>
+								</ColumnGroup>
+								<ColumnGroup name="ЦеныАБНГруппа8" id="227">
+									<ExtendedTooltip name="ЦеныАБНГруппа8РасширеннаяПодсказка" id="228"/>
+									<ChildItems>
+										<InputField name="ЦеныАБНОграниченияПоБетону" id="126">
+											<DataPath>Объект.ЦеныАБН.ОграниченияПоБетону</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ЦеныАБНОграниченияПоБетонуКонтекстноеМеню" id="127"/>
+											<ExtendedTooltip name="ЦеныАБНОграниченияПоБетонуРасширеннаяПодсказка" id="128"/>
+										</InputField>
+										<InputField name="ЦеныАБНРабочаяСмена" id="129">
+											<DataPath>Объект.ЦеныАБН.РабочаяСмена</DataPath>
+											<EditMode>EnterOnInput</EditMode>
+											<ContextMenu name="ЦеныАБНРабочаяСменаКонтекстноеМеню" id="130"/>
+											<ExtendedTooltip name="ЦеныАБНРабочаяСменаРасширеннаяПодсказка" id="131"/>
+										</InputField>
+									</ChildItems>
+								</ColumnGroup>
+								<InputField name="ЦеныАБНПроцентСтавки" id="141">
+									<DataPath>Объект.ЦеныАБН.ПроцентСтавки</DataPath>
+									<Visible>false</Visible>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ЦеныАБНПроцентСтавкиКонтекстноеМеню" id="142"/>
+									<ExtendedTooltip name="ЦеныАБНПроцентСтавкиРасширеннаяПодсказка" id="143"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="УслугиАБН" id="304">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Услуги АБН</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Услуги АБН</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="УслугиАБНРасширеннаяПодсказка" id="305"/>
+					<ChildItems>
+						<LabelField name="УслугиАБНзаголовок" id="333">
+							<DataPath>УслугиАБНЗаоголовок</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Услуги АБН</v8:content>
+								</v8:item>
+							</Title>
+							<TitleTextColor>style:AccentColor</TitleTextColor>
+							<TitleFont ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+							<TitleLocation>Bottom</TitleLocation>
+							<ContextMenu name="УслугиАБНзаголовокКонтекстноеМеню" id="334"/>
+							<ExtendedTooltip name="УслугиАБНзаголовокРасширеннаяПодсказка" id="335"/>
+						</LabelField>
+						<Table name="ЦеныСтрелАБН" id="306">
+							<ReadOnly>true</ReadOnly>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Объект.ЦеныСтрелАБН</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ЦеныСтрелАБНКонтекстноеМеню" id="307"/>
+							<AutoCommandBar name="ЦеныСтрелАБНКоманднаяПанель" id="308">
+								<Autofill>false</Autofill>
+								<ChildItems>
+									<Button name="УслугиАБНтаблицаЗаполнитьИзДоговораУслугиАБН" id="328">
+										<Type>CommandBarButton</Type>
+										<CommandName>Form.Command.ЗаполнитьИзДоговораУслугиАБН</CommandName>
+										<Title>
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Заполнить</v8:content>
+											</v8:item>
+										</Title>
+										<ExtendedTooltip name="УслугиАБНтаблицаЗаполнитьИзДоговораУслугиАБНРасширеннаяПодсказка" id="329"/>
+									</Button>
+								</ChildItems>
+							</AutoCommandBar>
+							<ExtendedTooltip name="ЦеныСтрелАБНРасширеннаяПодсказка" id="309"/>
+							<SearchStringAddition name="ЦеныСтрелАБНСтрокаПоиска" id="310">
+								<AdditionSource>
+									<Item>ЦеныСтрелАБН</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ЦеныСтрелАБНСтрокаПоискаКонтекстноеМеню" id="311"/>
+								<ExtendedTooltip name="ЦеныСтрелАБНСтрокаПоискаРасширеннаяПодсказка" id="312"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ЦеныСтрелАБНСостояниеПросмотра" id="313">
+								<AdditionSource>
+									<Item>ЦеныСтрелАБН</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ЦеныСтрелАБНСостояниеПросмотраКонтекстноеМеню" id="314"/>
+								<ExtendedTooltip name="ЦеныСтрелАБНСостояниеПросмотраРасширеннаяПодсказка" id="315"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ЦеныСтрелАБНУправлениеПоиском" id="316">
+								<AdditionSource>
+									<Item>ЦеныСтрелАБН</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ЦеныСтрелАБНУправлениеПоискомКонтекстноеМеню" id="317"/>
+								<ExtendedTooltip name="ЦеныСтрелАБНУправлениеПоискомРасширеннаяПодсказка" id="318"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<LabelField name="УслугиАБНтаблицаНомерСтроки" id="319">
+									<DataPath>Объект.ЦеныСтрелАБН.LineNumber</DataPath>
+									<Visible>false</Visible>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="УслугиАБНтаблицаНомерСтрокиКонтекстноеМеню" id="320"/>
+									<ExtendedTooltip name="УслугиАБНтаблицаНомерСтрокиРасширеннаяПодсказка" id="321"/>
+								</LabelField>
+								<InputField name="ЦеныСтрелАБНДлинаСтрелы" id="322">
+									<DataPath>Объект.ЦеныСтрелАБН.ДлинаСтрелы</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ЦеныСтрелАБНДлинаСтрелыКонтекстноеМеню" id="323"/>
+									<ExtendedTooltip name="ЦеныСтрелАБНДлинаСтрелыРасширеннаяПодсказка" id="324"/>
+								</InputField>
+								<InputField name="ЦеныСтрелАБНТипБетононасоса" id="336">
+									<DataPath>Объект.ЦеныСтрелАБН.ТипБетононасоса</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="ЦеныСтрелАБНТипБетононасосаКонтекстноеМеню" id="337"/>
+									<ExtendedTooltip name="ЦеныСтрелАБНТипБетононасосаРасширеннаяПодсказка" id="338"/>
+								</InputField>
+								<InputField name="УслугиАБНтаблицаЦена" id="325">
+									<DataPath>Объект.ЦеныСтрелАБН.Цена</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="УслугиАБНтаблицаЦенаКонтекстноеМеню" id="326"/>
+									<ExtendedTooltip name="УслугиАБНтаблицаЦенаРасширеннаяПодсказка" id="327"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="АвтопредприятияИнертные" id="349">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Автопредприятие</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Автопредприятие</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="АвтопредприятияИнертныеРасширеннаяПодсказка" id="350"/>
+					<ChildItems>
+						<LabelField name="ШаблонАвтопредприятиеИнертные" id="351">
+							<DataPath>ШаблонАвтопредприятие</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Шаблон доп. соглашения "АВТОПРЕДПРИЯТИЯ: ИНЕРТНЫЕ"</v8:content>
+								</v8:item>
+							</Title>
+							<TitleTextColor>style:AccentColor</TitleTextColor>
+							<TitleFont ref="style:NormalTextFont" height="12" kind="StyleItem"/>
+							<TitleLocation>Bottom</TitleLocation>
+							<ContextMenu name="ШаблонАвтопредприятиеИнертныеКонтекстноеМеню" id="352"/>
+							<ExtendedTooltip name="ШаблонАвтопредприятиеИнертныеРасширеннаяПодсказка" id="353"/>
+						</LabelField>
+						<Table name="СтавкиАвтоИнертные" id="357">
+							<ChangeRowSet>false</ChangeRowSet>
+							<ChangeRowOrder>false</ChangeRowOrder>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>Объект.СтавкиАвто</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="СтавкиАвтоИнертныеКонтекстноеМеню" id="358"/>
+							<AutoCommandBar name="СтавкиАвтоИнертныеКоманднаяПанель" id="359"/>
+							<ExtendedTooltip name="СтавкиАвтоИнертныеРасширеннаяПодсказка" id="360"/>
+							<SearchStringAddition name="СтавкиАвтоИнертныеСтрокаПоиска" id="361">
+								<AdditionSource>
+									<Item>СтавкиАвтоИнертные</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СтавкиАвтоИнертныеСтрокаПоискаКонтекстноеМеню" id="362"/>
+								<ExtendedTooltip name="СтавкиАвтоИнертныеСтрокаПоискаРасширеннаяПодсказка" id="363"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="СтавкиАвтоИнертныеСостояниеПросмотра" id="364">
+								<AdditionSource>
+									<Item>СтавкиАвтоИнертные</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="СтавкиАвтоИнертныеСостояниеПросмотраКонтекстноеМеню" id="365"/>
+								<ExtendedTooltip name="СтавкиАвтоИнертныеСостояниеПросмотраРасширеннаяПодсказка" id="366"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="СтавкиАвтоИнертныеУправлениеПоиском" id="367">
+								<AdditionSource>
+									<Item>СтавкиАвтоИнертные</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="СтавкиАвтоИнертныеУправлениеПоискомКонтекстноеМеню" id="368"/>
+								<ExtendedTooltip name="СтавкиАвтоИнертныеУправлениеПоискомРасширеннаяПодсказка" id="369"/>
+							</SearchControlAddition>
+							<Events>
+								<Event name="OnActivateRow">СтавкиАвтоПриАктивизацииСтроки</Event>
+							</Events>
+							<ChildItems>
+								<LabelField name="СтавкиАвтоИнертныеНомерСтроки" id="370">
+									<DataPath>Объект.СтавкиАвто.LineNumber</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтавкиАвтоИнертныеНомерСтрокиКонтекстноеМеню" id="371"/>
+									<ExtendedTooltip name="СтавкиАвтоИнертныеНомерСтрокиРасширеннаяПодсказка" id="372"/>
+								</LabelField>
+								<InputField name="СтавкиАвтоИнертныеРасстояние" id="373">
+									<DataPath>Объект.СтавкиАвто.Расстояние</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтавкиАвтоИнертныеРасстояниеКонтекстноеМеню" id="374"/>
+									<ExtendedTooltip name="СтавкиАвтоИнертныеРасстояниеРасширеннаяПодсказка" id="375"/>
+								</InputField>
+								<InputField name="СтавкиАвтоИнертныеЦена" id="376">
+									<DataPath>Объект.СтавкиАвто.Цена</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ContextMenu name="СтавкиАвтоИнертныеЦенаКонтекстноеМеню" id="377"/>
+									<ExtendedTooltip name="СтавкиАвтоИнертныеЦенаРасширеннаяПодсказка" id="378"/>
+									<Events>
+										<Event name="OnChange">СтавкиАвтоЦенаПриИзменении</Event>
+									</Events>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ПакетныйВводДопСоглашений</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Columns>
+				<AdditionalColumns table="Объект.СтавкиАвто">
+					<Column name="ЦенаБезЗаправкиТопливом" id="1">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Цена без заправки топливом</v8:content>
+							</v8:item>
+						</Title>
+						<Type>
+							<v8:Type>xs:decimal</v8:Type>
+							<v8:NumberQualifiers>
+								<v8:Digits>10</v8:Digits>
+								<v8:FractionDigits>0</v8:FractionDigits>
+								<v8:AllowedSign>Any</v8:AllowedSign>
+							</v8:NumberQualifiers>
+						</Type>
+					</Column>
+				</AdditionalColumns>
+			</Columns>
+		</Attribute>
+		<Attribute name="ШаблонАвтопредприятие" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Шаблон автопредприятие</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ШаблонАБН" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>
+ШАБЛОН ДОП. СОГЛАШНИЯ "АБН"</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="Число" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Число</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>15</v8:Digits>
+					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ОкруглитьДо" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Округлить до</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ДатаДопСоглашений" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата доп соглашений</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>Date</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="Утверждение" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Утверждение</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ФормироватьДокументы" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Формировать документы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="Контрагенты" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Контрагенты</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueListType</v8:Type>
+			</Type>
+			<Settings xsi:type="v8:TypeDescription">
+				<v8:Type>cfg:CatalogRef.Контрагенты</v8:Type>
+			</Settings>
+		</Attribute>
+		<Attribute name="ВидКонтрагента" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид контрагента</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПечатьПакетаДокументов" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Печать пакета документов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="УслугиАБНЗаоголовок" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Услуги АБН</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ДатаАБН" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата АБН</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>Date</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="НаправлениеПерехода" id="14">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Направление перехода</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СтавкиНДСАБН" id="15">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ставки НДСАБН</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СтавкиНДСАвто" id="16">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ставки НДСАвто</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Создать" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Создать</Action>
+		</Command>
+		<Command name="ОтметитьВсе" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отметить все</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отметить все</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОтметитьВсе</Action>
+		</Command>
+		<Command name="СнятьВсе" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять все</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Снять все</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СнятьВсе</Action>
+		</Command>
+		<Command name="ЗаполнитьИзДоговораСтавкиАвто" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить из договора ставки авто</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьИзДоговораСтавкиАвто</Action>
+		</Command>
+		<Command name="ЗаполнитьИзДоговораАБН" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить из договора АБН</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьИзДоговораАБН</Action>
+		</Command>
+		<Command name="ПоказатьКалькулятор" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Калькулятор</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать калькулятор</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПоказатьКалькулятор</Action>
+		</Command>
+		<Command name="КалькуляторПрибавить" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Прибавить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Калькулятор прибавить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КалькуляторПрибавить</Action>
+		</Command>
+		<Command name="КалькуляторУмножить" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Умножить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Калькулятор умножить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>КалькуляторУмножить</Action>
+		</Command>
+		<Command name="ОчиститьСписок" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Очистить список</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Очистить список</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОчиститьСписок</Action>
+		</Command>
+		<Command name="Заполнить" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Заполнить</Action>
+		</Command>
+		<Command name="ЗаполнитьИзДоговораУслугиАБН" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить из договора услуги АБН</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить из договора услуги АБН</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаполнитьИзДоговораУслугиАБН</Action>
+		</Command>
+		<Command name="ФормаДлиныСтрелНасоса" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Форма длины стрел насоса</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Форма длины стрел насоса</v8:content>
+				</v8:item>
+			</ToolTip>
+		</Command>
+		<Command name="Переход" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Переход</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Переход</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Переход</Action>
+		</Command>
+	</Commands>
+</Form>

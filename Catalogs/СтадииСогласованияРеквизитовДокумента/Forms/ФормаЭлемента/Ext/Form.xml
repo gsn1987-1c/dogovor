@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Код" id="1">
+			<DataPath>Объект.Code</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="КодКонтекстноеМеню" id="2"/>
+			<ExtendedTooltip name="КодРасширеннаяПодсказка" id="3"/>
+		</InputField>
+		<InputField name="Наименование" id="4">
+			<DataPath>Объект.Description</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="НаименованиеКонтекстноеМеню" id="5"/>
+			<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="6"/>
+		</InputField>
+		<InputField name="ИмяРеквизита" id="7">
+			<DataPath>Объект.ИмяРеквизита</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ContextMenu name="ИмяРеквизитаКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ИмяРеквизитаРасширеннаяПодсказка" id="9"/>
+		</InputField>
+		<Table name="Стадии" id="10">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<DataPath>Объект.Стадии</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="СтадииКонтекстноеМеню" id="11"/>
+			<AutoCommandBar name="СтадииКоманднаяПанель" id="12"/>
+			<ExtendedTooltip name="СтадииРасширеннаяПодсказка" id="13"/>
+			<SearchStringAddition name="СтадииСтрокаПоиска" id="14">
+				<AdditionSource>
+					<Item>Стадии</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СтадииСтрокаПоискаКонтекстноеМеню" id="15"/>
+				<ExtendedTooltip name="СтадииСтрокаПоискаРасширеннаяПодсказка" id="16"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СтадииСостояниеПросмотра" id="17">
+				<AdditionSource>
+					<Item>Стадии</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СтадииСостояниеПросмотраКонтекстноеМеню" id="18"/>
+				<ExtendedTooltip name="СтадииСостояниеПросмотраРасширеннаяПодсказка" id="19"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СтадииУправлениеПоиском" id="20">
+				<AdditionSource>
+					<Item>Стадии</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СтадииУправлениеПоискомКонтекстноеМеню" id="21"/>
+				<ExtendedTooltip name="СтадииУправлениеПоискомРасширеннаяПодсказка" id="22"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="СтадииНомерСтроки" id="23">
+					<DataPath>Объект.Стадии.LineNumber</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="СтадииНомерСтрокиКонтекстноеМеню" id="24"/>
+					<ExtendedTooltip name="СтадииНомерСтрокиРасширеннаяПодсказка" id="25"/>
+				</LabelField>
+				<InputField name="СтадииСостояниеЛида" id="26">
+					<DataPath>Объект.Стадии.СостояниеЛида</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ClearButton>false</ClearButton>
+					<OpenButton>false</OpenButton>
+					<CreateButton>false</CreateButton>
+					<TextEdit>false</TextEdit>
+					<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+					<ContextMenu name="СтадииСостояниеЛидаКонтекстноеМеню" id="27"/>
+					<ExtendedTooltip name="СтадииСостояниеЛидаРасширеннаяПодсказка" id="28"/>
+					<Events>
+						<Event name="StartChoice">СтадииСостояниеЛидаНачалоВыбора</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.СтадииСогласованияРеквизитовДокумента</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+</Form>

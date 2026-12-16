@@ -1,0 +1,750 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<Pages name="ОсновныеСтраницы" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Основные страницы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Основные страницы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<PagesRepresentation>None</PagesRepresentation>
+			<ExtendedTooltip name="ОсновныеСтраницыРасширеннаяПодсказка" id="2"/>
+			<ChildItems>
+				<Page name="СтраницаОсновная" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница основная</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Страница основная</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>AlwaysHorizontal</Group>
+					<ExtendedTooltip name="СтраницаОсновнаяРасширеннаяПодсказка" id="4"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаСправочники" id="9">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Справочники</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа справочники</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<Representation>StrongSeparation</Representation>
+							<ExtendedTooltip name="ГруппаСправочникиРасширеннаяПодсказка" id="10"/>
+							<ChildItems>
+								<Button name="Контрагенты" id="11">
+									<Type>UsualButton</Type>
+									<Width>15</Width>
+									<Height>3</Height>
+									<CommandName>Form.Command.ОткрытьСправочник</CommandName>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Контрагенты</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="КонтрагентыРасширеннаяПодсказка" id="12"/>
+								</Button>
+								<Button name="Организации" id="13">
+									<Type>UsualButton</Type>
+									<Width>15</Width>
+									<Height>3</Height>
+									<CommandName>Form.Command.ОткрытьСправочник</CommandName>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Организации</v8:content>
+										</v8:item>
+									</Title>
+									<ExtendedTooltip name="ОрганизацииРасширеннаяПодсказка" id="14"/>
+								</Button>
+								<Button name="ПодпискиНаОрганизации" id="65">
+									<Type>UsualButton</Type>
+									<UserVisible>
+										<xr:Common>true</xr:Common>
+										<xr:Value name="Role.ПолныеПраваПолный">true</xr:Value>
+										<xr:Value name="Role.ПринудительнаяПерегрузка">true</xr:Value>
+									</UserVisible>
+									<TitleHeight>2</TitleHeight>
+									<Width>15</Width>
+									<Height>3</Height>
+									<CommandName>Form.Command.ПодпискиНаОрганизации</CommandName>
+									<ExtendedTooltip name="ПодпискиНаОрганизацииРасширеннаяПодсказка" id="66"/>
+								</Button>
+								<Button name="ТранспортныеСредства" id="69">
+									<Type>UsualButton</Type>
+									<UserVisible>
+										<xr:Common>false</xr:Common>
+										<xr:Value name="Role.АдминистраторСистемы">true</xr:Value>
+										<xr:Value name="Role.Администрирование">true</xr:Value>
+										<xr:Value name="Role.ПолныеПраваПолный">true</xr:Value>
+										<xr:Value name="Role.спАвтомобилиЧтениеПросмотр">true</xr:Value>
+										<xr:Value name="Role.спАвтомобилиДобавлениеИзменение">true</xr:Value>
+									</UserVisible>
+									<TitleHeight>2</TitleHeight>
+									<Width>15</Width>
+									<Height>3</Height>
+									<CommandName>Form.Command.ТранспортныеСредства</CommandName>
+									<ExtendedTooltip name="ТранспортныеСредстваРасширеннаяПодсказка" id="70"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаДоговоры" id="15">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Договоры</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Группа договоры</v8:content>
+								</v8:item>
+							</ToolTip>
+							<Group>Vertical</Group>
+							<Representation>StrongSeparation</Representation>
+							<ExtendedTooltip name="ГруппаДоговорыРасширеннаяПодсказка" id="16"/>
+							<ChildItems>
+								<UsualGroup name="Группа1" id="27">
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="Группа1РасширеннаяПодсказка" id="28"/>
+									<ChildItems>
+										<UsualGroup name="Группа2" id="29">
+											<Group>Vertical</Group>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="Группа2РасширеннаяПодсказка" id="30"/>
+											<ChildItems>
+												<Button name="ДоговорНайтиПоСтадиям" id="25">
+													<Type>UsualButton</Type>
+													<TitleHeight>2</TitleHeight>
+													<Width>15</Width>
+													<Height>3</Height>
+													<CommandName>Form.Command.ДоговорДействие</CommandName>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Требуют реакции</v8:content>
+														</v8:item>
+													</Title>
+													<ExtendedTooltip name="ДоговорНайтиПоСтадиямРасширеннаяПодсказка" id="26"/>
+												</Button>
+												<Button name="ДоговорСоздать" id="17">
+													<Type>UsualButton</Type>
+													<Width>15</Width>
+													<Height>3</Height>
+													<CommandName>Form.Command.ДоговорДействие</CommandName>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Создать</v8:content>
+														</v8:item>
+													</Title>
+													<ExtendedTooltip name="ДоговорСоздатьРасширеннаяПодсказка" id="18"/>
+												</Button>
+												<Button name="ДоговорНайти" id="19">
+													<Type>UsualButton</Type>
+													<TitleHeight>2</TitleHeight>
+													<Width>15</Width>
+													<Height>3</Height>
+													<CommandName>Form.Command.ДоговорДействие</CommandName>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Найти по параметрам</v8:content>
+														</v8:item>
+													</Title>
+													<ExtendedTooltip name="ДоговорНайтиРасширеннаяПодсказка" id="20"/>
+												</Button>
+												<Button name="Подписки" id="39">
+													<Type>UsualButton</Type>
+													<UserVisible>
+														<xr:Common>true</xr:Common>
+														<xr:Value name="Role.ПолныеПраваПолный">true</xr:Value>
+														<xr:Value name="Role.ПринудительнаяПерегрузка">true</xr:Value>
+													</UserVisible>
+													<TitleHeight>2</TitleHeight>
+													<Width>15</Width>
+													<Height>3</Height>
+													<CommandName>Form.Command.ПодпискиНаДоговора</CommandName>
+													<ExtendedTooltip name="ПодпискиРасширеннаяПодсказка" id="40"/>
+												</Button>
+											</ChildItems>
+										</UsualGroup>
+										<UsualGroup name="БыстрыйОтбор" id="31">
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Быстрый отбор</v8:content>
+												</v8:item>
+											</Title>
+											<ToolTip>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Быстрый отбор</v8:content>
+												</v8:item>
+											</ToolTip>
+											<Group>Vertical</Group>
+											<Representation>None</Representation>
+											<ShowTitle>false</ShowTitle>
+											<ExtendedTooltip name="БыстрыйОтборРасширеннаяПодсказка" id="32"/>
+											<ChildItems>
+												<Button name="ДоговорНайтиОтсутствуетОригиналПросроченные" id="33">
+													<Type>UsualButton</Type>
+													<Visible>false</Visible>
+													<TitleHeight>3</TitleHeight>
+													<Width>18</Width>
+													<Height>3</Height>
+													<CommandName>Form.Command.ДоговорДействие</CommandName>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Отсутствует оригинал (просроч)</v8:content>
+														</v8:item>
+													</Title>
+													<ExtendedTooltip name="ДоговорНайтиОтсутствуетОригиналПросроченныеРасширеннаяПодсказка" id="34"/>
+												</Button>
+												<Button name="ДоговорНайтиДопНаПодтверждении" id="35">
+													<Type>UsualButton</Type>
+													<TitleHeight>3</TitleHeight>
+													<Width>18</Width>
+													<Height>3</Height>
+													<CommandName>Form.Command.ДоговорДействие</CommandName>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Доп.соглашения на подтверждении</v8:content>
+														</v8:item>
+													</Title>
+													<ExtendedTooltip name="ДоговорНайтиДопНаПодтвержденииРасширеннаяПодсказка" id="36"/>
+												</Button>
+												<Button name="ДоговорНайтиДопНаПодтвержденииОсн" id="37">
+													<Type>UsualButton</Type>
+													<TitleHeight>3</TitleHeight>
+													<Width>18</Width>
+													<Height>3</Height>
+													<CommandName>Form.Command.ДоговорДействие</CommandName>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Доп.соглашения на подтверждении</v8:content>
+														</v8:item>
+													</Title>
+													<ExtendedTooltip name="ДоговорНайтиДопНаПодтвержденииОснРасширеннаяПодсказка" id="38"/>
+												</Button>
+												<Button name="ДоговорНайтиДопНаСогласовании" id="49">
+													<Type>UsualButton</Type>
+													<TitleHeight>3</TitleHeight>
+													<Width>18</Width>
+													<Height>3</Height>
+													<CommandName>Form.Command.ДопСоглашенияНаСогласовании</CommandName>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Доп.соглашения на согласовании</v8:content>
+														</v8:item>
+													</Title>
+													<ExtendedTooltip name="ДоговорНайтиДопНаСогласованииРасширеннаяПодсказка" id="50"/>
+												</Button>
+												<Button name="ВсеДопСоглашения" id="67">
+													<Type>UsualButton</Type>
+													<Width>18</Width>
+													<Height>3</Height>
+													<CommandName>Form.Command.ВсеДопСоглашения</CommandName>
+													<ExtendedTooltip name="ВсеДопСоглашенияРасширеннаяПодсказка" id="68"/>
+												</Button>
+												<Button name="РедактируемыеЛиды" id="45">
+													<Type>UsualButton</Type>
+													<TitleHeight>3</TitleHeight>
+													<Width>18</Width>
+													<Height>3</Height>
+													<CommandName>Form.Command.РедактируемыеЛиды</CommandName>
+													<Title>
+														<v8:item>
+															<v8:lang>ru</v8:lang>
+															<v8:content>Редактируемые договоры</v8:content>
+														</v8:item>
+													</Title>
+													<ExtendedTooltip name="РедактируемыеЛидыРасширеннаяПодсказка" id="46"/>
+												</Button>
+											</ChildItems>
+										</UsualGroup>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ДоговорыСервис" id="21">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Сервис</v8:content>
+										</v8:item>
+									</Title>
+									<ToolTip>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Договоры сервис</v8:content>
+										</v8:item>
+									</ToolTip>
+									<Group>Vertical</Group>
+									<ExtendedTooltip name="ДоговорыСервисРасширеннаяПодсказка" id="22"/>
+									<ChildItems>
+										<Button name="ДоговорыВыполнитьОбмен" id="23">
+											<Type>UsualButton</Type>
+											<Visible>false</Visible>
+											<UserVisible>
+												<xr:Common>false</xr:Common>
+												<xr:Value name="Role.ПолныеПраваПолный">true</xr:Value>
+												<xr:Value name="Role.ПринудительнаяПерегрузка">true</xr:Value>
+											</UserVisible>
+											<TitleHeight>2</TitleHeight>
+											<Width>15</Width>
+											<Height>3</Height>
+											<CommandName>Form.Command.ДоговорыВыполнитьОбмен</CommandName>
+											<ExtendedTooltip name="ДоговорыВыполнитьОбменРасширеннаяПодсказка" id="24"/>
+										</Button>
+										<Button name="ДатыЗапретаРедактирования" id="41">
+											<Type>UsualButton</Type>
+											<Visible>false</Visible>
+											<UserVisible>
+												<xr:Common>false</xr:Common>
+												<xr:Value name="Role.ПолныеПраваПолный">true</xr:Value>
+												<xr:Value name="Role.ПринудительнаяПерегрузка">true</xr:Value>
+											</UserVisible>
+											<TitleHeight>2</TitleHeight>
+											<Width>15</Width>
+											<Height>3</Height>
+											<CommandName>Form.Command.ДатыЗапретаРедактирования</CommandName>
+											<ExtendedTooltip name="ДатыЗапретаРедактированияРасширеннаяПодсказка" id="42"/>
+										</Button>
+										<Button name="ПакетныйВводДопСоглашений" id="43">
+											<Type>UsualButton</Type>
+											<Visible>false</Visible>
+											<UserVisible>
+												<xr:Common>false</xr:Common>
+												<xr:Value name="Role.ПолныеПраваПолный">true</xr:Value>
+												<xr:Value name="Role.ПринудительнаяПерегрузка">true</xr:Value>
+											</UserVisible>
+											<TitleHeight>2</TitleHeight>
+											<Width>15</Width>
+											<Height>3</Height>
+											<CommandName>Form.Command.ПакетныйВводДопСоглашений</CommandName>
+											<ExtendedTooltip name="ПакетныйВводДопСоглашенийРасширеннаяПодсказка" id="44"/>
+										</Button>
+										<Button name="УстановкаДопЦенАБНЗакупка" id="55">
+											<Type>UsualButton</Type>
+											<Visible>false</Visible>
+											<TitleHeight>2</TitleHeight>
+											<Width>15</Width>
+											<Height>3</Height>
+											<CommandName>Form.Command.УстановкаДопЦенАБНЗакупка</CommandName>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Установка доп цен закупки АБН</v8:content>
+												</v8:item>
+											</Title>
+											<ExtendedTooltip name="УстановкаДопЦенАБНЗакупкаРасширеннаяПодсказка" id="56"/>
+										</Button>
+										<Button name="УстановкаЦенНоменклатурыАБН" id="47">
+											<Type>UsualButton</Type>
+											<Visible>false</Visible>
+											<UserVisible>
+												<xr:Common>false</xr:Common>
+												<xr:Value name="Role.ПолныеПраваПолный">true</xr:Value>
+												<xr:Value name="Role.ПринудительнаяПерегрузка">true</xr:Value>
+											</UserVisible>
+											<TitleHeight>2</TitleHeight>
+											<Width>15</Width>
+											<Height>3</Height>
+											<CommandName>Form.Command.УстановкаЦенНоменклатурыАБН</CommandName>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Шаблон цен АБН</v8:content>
+												</v8:item>
+											</Title>
+											<ExtendedTooltip name="УстановкаЦенНоменклатурыАБНРасширеннаяПодсказка" id="48"/>
+										</Button>
+										<Button name="СменаОтветственных" id="61">
+											<Type>UsualButton</Type>
+											<Visible>false</Visible>
+											<UserVisible>
+												<xr:Common>true</xr:Common>
+												<xr:Value name="Role.ПолныеПраваПолный">true</xr:Value>
+												<xr:Value name="Role.ПринудительнаяПерегрузка">true</xr:Value>
+											</UserVisible>
+											<TitleHeight>2</TitleHeight>
+											<Width>15</Width>
+											<Height>3</Height>
+											<CommandName>Form.Command.СменаОтветственных</CommandName>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Смена ответственных</v8:content>
+												</v8:item>
+											</Title>
+											<ExtendedTooltip name="СменаОтветственныхРасширеннаяПодсказка" id="62"/>
+										</Button>
+										<Button name="УтверждениеДопСоглашений" id="51">
+											<Type>UsualButton</Type>
+											<Visible>false</Visible>
+											<UserVisible>
+												<xr:Common>true</xr:Common>
+												<xr:Value name="Role.ПолныеПраваПолный">true</xr:Value>
+												<xr:Value name="Role.ПринудительнаяПерегрузка">true</xr:Value>
+											</UserVisible>
+											<TitleHeight>2</TitleHeight>
+											<Width>15</Width>
+											<Height>3</Height>
+											<CommandName>Form.Command.УтверждениеДопСоглашений</CommandName>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Утверждение дополнительных соглашений</v8:content>
+												</v8:item>
+											</Title>
+											<ExtendedTooltip name="УтверждениеДопСоглашенийРасширеннаяПодсказка" id="52"/>
+										</Button>
+										<Button name="СебестоимостьСобственнымОрганизациям" id="53">
+											<Type>UsualButton</Type>
+											<Visible>false</Visible>
+											<TitleHeight>3</TitleHeight>
+											<Width>15</Width>
+											<Height>4</Height>
+											<CommandName>Form.Command.СебестоимостьСобственнымОрганизациям</CommandName>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Себестоимость доставки собственных организаций</v8:content>
+												</v8:item>
+											</Title>
+											<ExtendedTooltip name="СебестоимостьСобственнымОрганизациямРасширеннаяПодсказка" id="54"/>
+										</Button>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="Бухгалтерия" id="57">
+							<Visible>false</Visible>
+							<UserVisible>
+								<xr:Common>false</xr:Common>
+							</UserVisible>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Бухгалтерия</v8:content>
+								</v8:item>
+							</Title>
+							<ToolTip>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Бухгалтерия</v8:content>
+								</v8:item>
+							</ToolTip>
+							<ExtendedTooltip name="БухгалтерияРасширеннаяПодсказка" id="58"/>
+							<ChildItems>
+								<Button name="Доверенности" id="59">
+									<Type>UsualButton</Type>
+									<Visible>false</Visible>
+									<Width>18</Width>
+									<Height>3</Height>
+									<CommandName>Form.Command.Доверенности</CommandName>
+									<ExtendedTooltip name="ДоверенностиРасширеннаяПодсказка" id="60"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.УРМ_Завод</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ОткрытьСправочник" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть справочник</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть справочник</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОткрытьСправочник</Action>
+		</Command>
+		<Command name="ДоговорДействие" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Договор действие</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Договор действие</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ДоговорДействие</Action>
+		</Command>
+		<Command name="ДоговорыВыполнитьОбмен" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выполнить принудительный обмен</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Договоры выполнить обмен</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ДоговорыВыполнитьОбмен</Action>
+		</Command>
+		<Command name="ПодпискиНаДоговора" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подписки на договора</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подписки на договора</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПодпискиНаДоговора</Action>
+		</Command>
+		<Command name="ДатыЗапретаРедактирования" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Даты запрета редактирования</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Даты запрета редактирования</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ДатыЗапретаРедактирования</Action>
+		</Command>
+		<Command name="ПакетныйВводДопСоглашений" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пакетный ввод доп соглашений</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пакетный ввод доп соглашений</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПакетныйВводДопСоглашений</Action>
+		</Command>
+		<Command name="РедактируемыеЛиды" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Редактируемые лиды</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Редактируемые лиды</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>РедактируемыеЛиды</Action>
+		</Command>
+		<Command name="УстановкаЦенНоменклатурыАБН" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установка цен номенклатуры АБН</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установка цен номенклатуры АБН</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УстановкаЦенНоменклатурыАБН</Action>
+		</Command>
+		<Command name="ДопСоглашенияНаСогласовании" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Доп соглашения на согласовании</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Доп соглашения на согласовании</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ДопСоглашенияНаСогласовании</Action>
+		</Command>
+		<Command name="УтверждениеДопСоглашений" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Утверждение доп соглашений</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Утверждение доп соглашений</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УтверждениеДопСоглашений</Action>
+		</Command>
+		<Command name="СебестоимостьСобственнымОрганизациям" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Себестоимость собственным организациям</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Себестоимость собственным организациям</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СебестоимостьСобственнымОрганизациям</Action>
+		</Command>
+		<Command name="УстановкаДопЦенАБНЗакупка" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установка доп цен АБНЗакупка</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Установка доп цен АБНЗакупка</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>УстановкаДопЦенАБНЗакупка</Action>
+		</Command>
+		<Command name="Доверенности" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Доверенности</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Доверенности</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Доверенности</Action>
+		</Command>
+		<Command name="СменаОтветственных" id="14">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Смена ответственных</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Смена ответственных</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СменаОтветственных</Action>
+		</Command>
+		<Command name="ПодпискиНаОрганизации" id="15">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подписки на организации</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подписки на договора</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПодпискиНаОрганизации</Action>
+		</Command>
+		<Command name="ВсеДопСоглашения" id="16">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Все доп соглашения</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Все доп соглашения</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ВсеДопСоглашения</Action>
+		</Command>
+		<Command name="ТранспортныеСредства" id="17">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Транспортные средства</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Транспортные средства</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ТранспортныеСредства</Action>
+		</Command>
+	</Commands>
+</Form>

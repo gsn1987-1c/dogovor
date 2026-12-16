@@ -1,0 +1,723 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>ИсточникДанных1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>НаборДанных1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Организация</dataPath>
+			<field>Организация</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Организация</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Контрагент</dataPath>
+			<field>Контрагент</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Контрагент</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Расстояние</dataPath>
+			<field>Расстояние</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>АдресДоставки</dataPath>
+			<field>АдресДоставки</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Договор</dataPath>
+			<field>Договор</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Договор</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Номенклатура</dataPath>
+			<field>Номенклатура</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Сумма</dataPath>
+			<field>Сумма</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>НоменклатураКонтрагента</dataPath>
+			<field>НоменклатураКонтрагента</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>АдресОтгрузки</dataPath>
+			<field>АдресОтгрузки</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>СтоимостьПеревозки</dataPath>
+			<field>СтоимостьПеревозки</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Стоимость перевозки</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Перевозчик</dataPath>
+			<field>Перевозчик</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Перевозчик</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>ИсточникДанных1</dataSource>
+		<query>ВЫБРАТЬ
+	Лиды.Ссылка КАК Ссылка
+ПОМЕСТИТЬ втОсновныеДоговора
+ИЗ
+	Справочник.Лиды КАК Лиды
+ГДЕ
+	Лиды.Родитель В(&amp;Родитель)
+	И Лиды.Основание = ЗНАЧЕНИЕ(Справочник.Лиды.ПустаяСсылка)
+	И Лиды.НовыйДоговорНерудных
+{ГДЕ
+	(Лиды.Организация = &amp;Организация),
+	(Лиды.Контрагент = &amp;Контрагент),
+	(Лиды.ДоговорДата &lt;= &amp;Дата)}
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	Лиды.Основание КАК Основание,
+	МАКСИМУМ(Лиды.ДоговорДата) КАК ДоговорДата
+ПОМЕСТИТЬ втДопСМаксДатой
+ИЗ
+	Справочник.Лиды КАК Лиды
+ГДЕ
+	Лиды.Основание В
+			(ВЫБРАТЬ
+				втОсновныеДоговора.Ссылка
+			ИЗ
+				втОсновныеДоговора КАК втОсновныеДоговора)
+	И Лиды.ТипДопСоглашения = ЗНАЧЕНИЕ(Перечисление.ТипыДопСоглашений.Цены)
+{ГДЕ
+	(Лиды.ДоговорДата &lt;= &amp;Дата)}
+
+СГРУППИРОВАТЬ ПО
+	Лиды.Основание
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	Лиды.Ссылка КАК Ссылка,
+	втДопСМаксДатой.Основание КАК Основание,
+	втДопСМаксДатой.ДоговорДата КАК ДоговорДата
+ПОМЕСТИТЬ втДопДоговора
+ИЗ
+	втДопСМаксДатой КАК втДопСМаксДатой
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.Лиды КАК Лиды
+		ПО втДопСМаксДатой.Основание = Лиды.Основание
+			И втДопСМаксДатой.ДоговорДата = Лиды.ДоговорДата
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	втОсновныеДоговора.Ссылка КАК Ссылка
+ПОМЕСТИТЬ втДоговораБезДопСогл
+ИЗ
+	втОсновныеДоговора КАК втОсновныеДоговора
+		ЛЕВОЕ СОЕДИНЕНИЕ втДопДоговора КАК втДопДоговора
+		ПО (втДопДоговора.Основание = втОсновныеДоговора.Ссылка)
+ГДЕ
+	втДопДоговора.Основание ЕСТЬ NULL
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	втДоговораБезДопСогл.Ссылка КАК Ссылка
+ПОМЕСТИТЬ втИтогДоговоры
+ИЗ
+	втДоговораБезДопСогл КАК втДоговораБезДопСогл
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	втДопДоговора.Ссылка
+ИЗ
+	втДопДоговора КАК втДопДоговора
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ЛидыТоварыАдреса.Ссылка КАК Ссылка,
+	ЛидыТоварыАдреса.НомерСтроки КАК НомерСтроки,
+	ЛидыТоварыАдреса.ИДСтроки КАК ИДСтроки,
+	ЛидыТоварыАдреса.Номенклатура КАК Номенклатура,
+	ЛидыТоварыАдреса.Характеристика КАК Характеристика,
+	ЛидыТоварыАдреса.Сумма КАК Сумма,
+	ЛидыТоварыАдреса.ИДСтрокиН КАК ИДСтрокиН,
+	ЛидыТоварыАдреса.Активность КАК Активность,
+	ЛидыТоварыАдреса.ВариантОтгрузки КАК ВариантОтгрузки,
+	ЛидыТоварыАдреса.Заполнитель КАК Заполнитель,
+	ЛидыТоварыАдреса.ОбъемКуба КАК ОбъемКуба,
+	ЛидыТоварыАдреса.ДополнительноеУсловие КАК ДополнительноеУсловие,
+	ЛидыТоварыАдреса.ПечЗап КАК ПечЗап,
+	ЛидыТоварыАдреса.ЕдиницаИзмерения КАК ЕдиницаИзмерения,
+	ЛидыТоварыАдреса.Коэффициент КАК Коэффициент,
+	ЛидыТоварыАдреса.АдресОтгрузки КАК АдресОтгрузки,
+	ЛидыТоварыАдреса.ИД1САдресОтгрузки КАК ИД1САдресОтгрузки,
+	ЛидыТоварыАдреса.ДоговорОтгрузки КАК ДоговорОтгрузки,
+	ЛидыТоварыАдреса.СуммаНДС КАК СуммаНДС,
+	ЛидыТоварыАдреса.ПроцентСтавки КАК ПроцентСтавки,
+	ЛидыТоварыАдреса.ЦенаСБезНДС КАК ЦенаСБезНДС,
+	ЛидыТоварыАдреса.СтавкаНДС КАК СтавкаНДС,
+	ЛидыТоварыАдреса.Себестоимость КАК Себестоимость,
+	ЛидыТоварыАдреса.СебестоимостьЮг КАК СебестоимостьЮг,
+	ЛидыТоварыАдреса.СебестоимостьСевер КАК СебестоимостьСевер,
+	ЛидыТоварыАдреса.Корректировка КАК Корректировка,
+	ЛидыТоварыАдреса.Маржа КАК Маржа,
+	ЛидыТоварыАдреса.МаржаСевер КАК МаржаСевер,
+	ЛидыТоварыАдреса.МаржаЮг КАК МаржаЮг,
+	ЛидыТоварыАдреса.ПечДопУс КАК ПечДопУс,
+	ЛидыТоварыАдреса.АдресАрхив КАК АдресАрхив,
+	ЛидыТоварыАдреса.Весы КАК Весы,
+	ЛидыТоварыАдреса.ЦенаДоставки КАК ЦенаДоставки,
+	ЛидыТоварыАдреса.Расстояние КАК Расстояние,
+	ЛидыТоварыАдреса.НоменклатураКонтрагента КАК НоменклатураКонтрагента,
+	ЛидыТоварыАдреса.ЦенаИтого КАК ЦенаИтого,
+	ЛидыТоварыАдреса.ПечХар КАК ПечХар
+ПОМЕСТИТЬ втТоварыАдресаДоговоров
+ИЗ
+	Справочник.Лиды.ТоварыАдреса КАК ЛидыТоварыАдреса
+ГДЕ
+	ЛидыТоварыАдреса.Ссылка В
+			(ВЫБРАТЬ
+				втИтогДоговоры.Ссылка
+			ИЗ
+				втИтогДоговоры)
+	И ЛидыТоварыАдреса.Активность
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	втТоварыАдресаДоговоров.Ссылка.Организация КАК Организация,
+	втТоварыАдресаДоговоров.Ссылка.Контрагент КАК Контрагент,
+	втТоварыАдресаДоговоров.Ссылка КАК Договор,
+	ЛидыАдреса.АдресДоставки КАК АдресДоставки,
+	втТоварыАдресаДоговоров.Номенклатура КАК Номенклатура,
+	втТоварыАдресаДоговоров.Сумма КАК Сумма,
+	втТоварыАдресаДоговоров.АдресОтгрузки КАК АдресОтгрузки,
+	втТоварыАдресаДоговоров.Расстояние КАК Расстояние,
+	втТоварыАдресаДоговоров.НоменклатураКонтрагента КАК НоменклатураКонтрагента
+ПОМЕСТИТЬ втШапкаБезПеревозчика
+ИЗ
+	втТоварыАдресаДоговоров КАК втТоварыАдресаДоговоров
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.Лиды.Адреса КАК ЛидыАдреса
+		ПО (ЛидыАдреса.Ссылка = втТоварыАдресаДоговоров.Ссылка)
+			И втТоварыАдресаДоговоров.ИДСтроки = ЛидыАдреса.ИДСтроки
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	Лиды.Ссылка КАК Ссылка
+ПОМЕСТИТЬ втДоговораАвтопредприятий
+ИЗ
+	Справочник.Лиды КАК Лиды
+ГДЕ
+	Лиды.Родитель В(&amp;РодительАвтопредприятие)
+	И Лиды.Основание = ЗНАЧЕНИЕ(Справочник.Лиды.ПустаяСсылка)
+	И Лиды.НовыйДоговорНерудных
+{ГДЕ
+	(Лиды.Организация = &amp;Организация),
+	(Лиды.Контрагент = &amp;Перевозчик),
+	(Лиды.ДоговорДата &lt;= &amp;Дата)}
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	Лиды.Основание КАК Основание,
+	МАКСИМУМ(Лиды.ДоговорДата) КАК ДоговорДата
+ПОМЕСТИТЬ втДопДогАвтоПредпрСМаксПериодом
+ИЗ
+	Справочник.Лиды КАК Лиды
+ГДЕ
+	Лиды.Основание В
+			(ВЫБРАТЬ
+				втДоговораАвтопредприятий.Ссылка
+			ИЗ
+				втДоговораАвтопредприятий)
+	И Лиды.ТипДопСоглашения = ЗНАЧЕНИЕ(Перечисление.ТипыДопСоглашений.Автопредприятие)
+{ГДЕ
+	
+	(Лиды.ДоговорДата &lt;= &amp;Дата)}
+
+СГРУППИРОВАТЬ ПО
+	Лиды.Основание
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	Лиды.Ссылка КАК Ссылка,
+	втДопДогАвтоПредпрСМаксПериодом.Основание КАК Основание,
+	втДопДогАвтоПредпрСМаксПериодом.ДоговорДата КАК ДоговорДата
+ПОМЕСТИТЬ втДопДоговораАвтоПредр
+ИЗ
+	втДопДогАвтоПредпрСМаксПериодом КАК втДопДогАвтоПредпрСМаксПериодом
+		ЛЕВОЕ СОЕДИНЕНИЕ Справочник.Лиды КАК Лиды
+		ПО втДопДогАвтоПредпрСМаксПериодом.Основание = Лиды.Основание
+			И втДопДогАвтоПредпрСМаксПериодом.ДоговорДата = Лиды.ДоговорДата
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	втДоговораАвтопредприятий.Ссылка КАК Ссылка
+ПОМЕСТИТЬ втДоговораАвтопредрБезДопСогл
+ИЗ
+	втДоговораАвтопредприятий КАК втДоговораАвтопредприятий
+		ЛЕВОЕ СОЕДИНЕНИЕ втДопДоговораАвтоПредр КАК втДопДоговораАвтоПредр
+		ПО втДоговораАвтопредприятий.Ссылка = втДопДоговораАвтоПредр.Основание
+ГДЕ
+	втДопДоговораАвтоПредр.Основание ЕСТЬ NULL
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	втДоговораАвтопредрБезДопСогл.Ссылка КАК Ссылка
+ПОМЕСТИТЬ втИтогДоговорыАвтопредприятия
+ИЗ
+	втДоговораАвтопредрБезДопСогл КАК втДоговораАвтопредрБезДопСогл
+
+ОБЪЕДИНИТЬ ВСЕ
+
+ВЫБРАТЬ
+	втДопДоговораАвтоПредр.Ссылка
+ИЗ
+	втДопДоговораАвтоПредр КАК втДопДоговораАвтоПредр
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	ЛидыСтавкиАвто.Ссылка КАК Ссылка,
+	ЛидыСтавкиАвто.Ссылка.Организация КАК Организация,
+	ЛидыСтавкиАвто.Ссылка.Контрагент КАК Контрагент,
+	ЛидыСтавкиАвто.Расстояние КАК Расстояние,
+	ЛидыСтавкиАвто.Цена КАК Цена
+ПОМЕСТИТЬ втСтавкиАвто
+ИЗ
+	Справочник.Лиды.СтавкиАвто КАК ЛидыСтавкиАвто
+ГДЕ
+	ЛидыСтавкиАвто.Ссылка В
+			(ВЫБРАТЬ
+				втИтогДоговорыАвтопредприятия.Ссылка
+			ИЗ
+				втИтогДоговорыАвтопредприятия)
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	втСтавкиАвто.Ссылка КАК Ссылка,
+	втСтавкиАвто.Организация КАК Организация,
+	втСтавкиАвто.Контрагент КАК Контрагент,
+	МАКСИМУМ(ЕСТЬNULL(втСтавкиАвто1.Расстояние, 0)) КАК РасстояниеМин,
+	втСтавкиАвто.Расстояние КАК РасстояниеМакс,
+	втСтавкиАвто.Цена КАК Цена
+ПОМЕСТИТЬ втСтавкиАвтоСМинМаксом
+ИЗ
+	втСтавкиАвто КАК втСтавкиАвто
+		ЛЕВОЕ СОЕДИНЕНИЕ втСтавкиАвто КАК втСтавкиАвто1
+		ПО втСтавкиАвто.Ссылка = втСтавкиАвто1.Ссылка
+			И втСтавкиАвто.Организация = втСтавкиАвто1.Организация
+			И втСтавкиАвто.Контрагент = втСтавкиАвто1.Контрагент
+			И втСтавкиАвто.Расстояние &gt; втСтавкиАвто1.Расстояние
+
+СГРУППИРОВАТЬ ПО
+	втСтавкиАвто.Ссылка,
+	втСтавкиАвто.Организация,
+	втСтавкиАвто.Контрагент,
+	втСтавкиАвто.Расстояние,
+	втСтавкиАвто.Цена
+;
+
+////////////////////////////////////////////////////////////////////////////////
+ВЫБРАТЬ
+	втШапкаБезПеревозчика.Организация КАК Организация,
+	втШапкаБезПеревозчика.Контрагент КАК Контрагент,
+	втШапкаБезПеревозчика.Договор КАК Договор,
+	втШапкаБезПеревозчика.АдресДоставки КАК АдресДоставки,
+	втШапкаБезПеревозчика.Номенклатура КАК Номенклатура,
+	втШапкаБезПеревозчика.Сумма КАК Сумма,
+	втШапкаБезПеревозчика.АдресОтгрузки КАК АдресОтгрузки,
+	втШапкаБезПеревозчика.Расстояние КАК Расстояние,
+	втШапкаБезПеревозчика.НоменклатураКонтрагента КАК НоменклатураКонтрагента,
+	втСтавкиАвтоСМинМаксом.Цена КАК СтоимостьПеревозки,
+	втСтавкиАвтоСМинМаксом.Контрагент КАК Перевозчик
+ИЗ
+	втШапкаБезПеревозчика КАК втШапкаБезПеревозчика
+		ЛЕВОЕ СОЕДИНЕНИЕ втСтавкиАвтоСМинМаксом КАК втСтавкиАвтоСМинМаксом
+		ПО (втСтавкиАвтоСМинМаксом.Организация = втШапкаБезПеревозчика.Организация)
+			И втШапкаБезПеревозчика.Расстояние &gt;= втСтавкиАвтоСМинМаксом.РасстояниеМин
+			И втШапкаБезПеревозчика.Расстояние &lt;= втСтавкиАвтоСМинМаксом.РасстояниеМакс</query>
+	</dataSet>
+	<calculatedField>
+		<dataPath>ЦенаСДоставкой</dataPath>
+		<expression>Выбор когда СтрНайти(НоменклатураКонтрагента, "доставк") &gt; 0 тогда Сумма  иначе 0 конец</expression>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Цена с доставкой</v8:content>
+			</v8:item>
+		</title>
+	</calculatedField>
+	<calculatedField>
+		<dataPath>Самовывоз</dataPath>
+		<expression>Выбор когда СтрНайти(НоменклатураКонтрагента, "доставк") = 0 тогда Сумма  иначе 0 конец</expression>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Самовывоз</v8:content>
+			</v8:item>
+		</title>
+	</calculatedField>
+	<calculatedField>
+		<dataPath>СамовывозСПеревозкой</dataPath>
+		<expression>Выбор когда СтрНайти(НоменклатураКонтрагента, "доставк") = 0 тогда Сумма  иначе 0 конец + Выбор когда СтрНайти(НоменклатураКонтрагента, "доставк") = 0 тогда СтоимостьПеревозки  иначе 0 конец</expression>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Самовывоз с перевозкой</v8:content>
+			</v8:item>
+		</title>
+	</calculatedField>
+	<parameter>
+		<name>Родитель</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Родитель</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Лиды</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+		<valueListAllowed>true</valueListAllowed>
+	</parameter>
+	<parameter>
+		<name>РодительАвтопредприятие</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Родитель автопредприятие</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Лиды</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+		<valueListAllowed>true</valueListAllowed>
+	</parameter>
+	<parameter>
+		<name>Контрагент</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Контрагент</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Организации</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Контрагенты</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Организация</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Организация</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Организации</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Перевозчик</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Перевозчик</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Организации</v8:Type>
+			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:CatalogRef.Контрагенты</v8:Type>
+		</valueType>
+		<value xsi:nil="true"/>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>Дата</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Дата</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Основной</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Организация</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>НоменклатураКонтрагента</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Контрагент</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Договор</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>АдресОтгрузки</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>АдресДоставки</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Перевозчик</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ЦенаСДоставкой</dcsset:field>
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>с доставкой от поставщика</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>Самовывоз</dcsset:field>
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>на самовывоз</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СтоимостьПеревозки</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>СамовывозСПеревозкой</dcsset:field>
+					<dcsset:lwsTitle>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>итого самовывоз + наем т/с</v8:content>
+						</v8:item>
+					</dcsset:lwsTitle>
+				</dcsset:item>
+			</dcsset:selection>
+			<dcsset:dataParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>Родитель</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>8b9159c1-86f0-4cf8-af17-eccf8dd5ebfe</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>РодительАвтопредприятие</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>fb8d73a0-1a24-4fad-b6a2-33616b7d6f94</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>Контрагент</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>57ffca9c-fc0d-4a01-bff0-b8af77212c26</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>Организация</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>9cfc3829-2936-4a15-8b08-82f3bad36b1c</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>Перевозчик</dcscor:parameter>
+					<dcscor:value xsi:nil="true"/>
+					<dcsset:userSettingID>8449ee69-48ae-44b6-99d8-88fe0298ed7f</dcsset:userSettingID>
+				</dcscor:item>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:use>false</dcscor:use>
+					<dcscor:parameter>Дата</dcscor:parameter>
+					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
+					<dcsset:userSettingID>920aec2b-5a4c-4278-9cb3-a2b2016617fa</dcsset:userSettingID>
+				</dcscor:item>
+			</dcsset:dataParameters>
+			<dcsset:conditionalAppearance>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>Самовывоз</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">Самовывоз</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+						</dcsset:item>
+					</dcsset:filter>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>Текст</dcscor:parameter>
+							<dcscor:value xsi:type="v8:LocalStringType">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>нет данных</v8:content>
+								</v8:item>
+							</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+				</dcsset:item>
+				<dcsset:item>
+					<dcsset:selection>
+						<dcsset:item>
+							<dcsset:field>ЦенаСДоставкой</dcsset:field>
+						</dcsset:item>
+					</dcsset:selection>
+					<dcsset:filter>
+						<dcsset:item xsi:type="dcsset:FilterItemComparison">
+							<dcsset:left xsi:type="dcscor:Field">ЦенаСДоставкой</dcsset:left>
+							<dcsset:comparisonType>Equal</dcsset:comparisonType>
+							<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
+						</dcsset:item>
+					</dcsset:filter>
+					<dcsset:appearance>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>Текст</dcscor:parameter>
+							<dcscor:value xsi:type="v8:LocalStringType">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>нет данных</v8:content>
+								</v8:item>
+							</dcscor:value>
+						</dcscor:item>
+					</dcsset:appearance>
+				</dcsset:item>
+			</dcsset:conditionalAppearance>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>МакетОформления</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">Море</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Организация</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+				</dcsset:selection>
+				<dcsset:item xsi:type="dcsset:StructureItemGroup">
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>НоменклатураКонтрагента</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+					<dcsset:item xsi:type="dcsset:StructureItemGroup">
+						<dcsset:groupItems>
+							<dcsset:item xsi:type="dcsset:GroupItemField">
+								<dcsset:field>Контрагент</dcsset:field>
+								<dcsset:groupType>Items</dcsset:groupType>
+								<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+								<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+								<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+							</dcsset:item>
+						</dcsset:groupItems>
+						<dcsset:order>
+							<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+						</dcsset:order>
+						<dcsset:selection>
+							<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+						</dcsset:selection>
+						<dcsset:item xsi:type="dcsset:StructureItemGroup">
+							<dcsset:groupItems>
+								<dcsset:item xsi:type="dcsset:GroupItemField">
+									<dcsset:field>Договор</dcsset:field>
+									<dcsset:groupType>Items</dcsset:groupType>
+									<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+									<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+									<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+								</dcsset:item>
+							</dcsset:groupItems>
+							<dcsset:order>
+								<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+							</dcsset:order>
+							<dcsset:selection>
+								<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+							</dcsset:selection>
+							<dcsset:item xsi:type="dcsset:StructureItemGroup">
+								<dcsset:order>
+									<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+								</dcsset:order>
+								<dcsset:selection>
+									<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+								</dcsset:selection>
+							</dcsset:item>
+						</dcsset:item>
+					</dcsset:item>
+				</dcsset:item>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>
